@@ -152,8 +152,9 @@ MedAssist AI is a comprehensive hospital assistant platform built in 24 hours at
 git clone https://github.com/Noamshabat1/HUJI-Hackathon-2025.git
 cd HUJI-Hackathon-2025
 
-# Start backend server
+# Start backend server (needs your own Gemini API key)
 cd HospitalAssistant
+export GEMINI_API_KEY="your-key-here"
 uvicorn api.app:app --port 8003 --log-level debug
 
 # Start frontend server

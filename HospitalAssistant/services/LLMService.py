@@ -44,7 +44,12 @@ class LLMService:
             raise ValueError(f"Invalid model. Available models: {list(self.AVAILABLE_MODELS.keys())}")
 
         try:
-            genai.configure(api_key="AIzaSyATRYFRvkaFVBA6Hcf2ApVJUIH_9xsWnCc")
+            api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+            if not api_key:
+                raise RuntimeError(
+                    "Missing Gemini API key. Set the GEMINI_API_KEY environment variable."
+                )
+            genai.configure(api_key=api_key)
 
             # Initialize model and chat
             self.model = genai.GenerativeModel(model_name)
