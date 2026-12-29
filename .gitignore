@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.env
+
+# What the app saves while it runs
+HospitalAssistant/data/hospital_state.json
