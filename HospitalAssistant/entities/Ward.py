@@ -1,4 +1,4 @@
-# entities/Ward.py  (append or replace the previous version)
+# entities/Ward.py
 
 from __future__ import annotations
 from dataclasses import dataclass, field
@@ -22,7 +22,7 @@ class Ward:
         """Number of free beds right now."""
         return max(0, self.capacity - self.occupancy())
 
-    def generate_occupancy_report(self) -> Dict[str, any]:
+    def generate_occupancy_report(self) -> dict:
         """
         Return an extended report.
         Later you can add throughput, avg LOS, etc.
@@ -55,6 +55,15 @@ class Ward:
         if not self.patients:
             return 0.0
         return sum(p.compute_risk_score() for p in self.patients.values()) / len(self.patients)
+
+    def to_record(self) -> dict:
+        """What is stored, without the numbers worked out from it."""
+        return {
+            "ward_id": self.ward_id,
+            "name": self.name,
+            "capacity": self.capacity,
+            "patients": [p.to_record() for p in self.patients.values()],
+        }
 
     def to_dict(self) -> dict:
         return {

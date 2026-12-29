@@ -1,0 +1,4666 @@
+{
+  "about": "Sample patients made up for the demo. None of them are real people.",
+  "hospital_id": "H-001",
+  "name": "City General",
+  "wards": [
+    {
+      "ward_id": "A1",
+      "name": "Internal Medicine",
+      "capacity": 16,
+      "patients": [
+        {
+          "patient_id": "P-101",
+          "name": "Noa Benishti",
+          "age": 85,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "201A",
+          "reason": "Diabetes",
+          "admitted_at": "2025-05-24T03:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Rachel Kaplan (Internal Medicine)",
+            "Dr. Miriam Aaron (Endocrinologist)",
+            "Maya Rubin (Nurse)"
+          ],
+          "conditions": [
+            "Type 2 diabetes",
+            "Hypertension"
+          ],
+          "medications": [
+            "Metformin 850 mg twice daily",
+            "Amlodipine 5 mg daily"
+          ],
+          "allergies": [],
+          "pending_items": [
+            {
+              "item_id": "P-101-1",
+              "what": "Kidney function blood test",
+              "role": "Lab"
+            }
+          ],
+          "appointments": [
+            {
+              "what": "Diabetes nurse visit",
+              "time": "2025-05-30T13:30:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Son: 050-555-0101"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 109,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:53:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:53:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:53:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:53:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 78,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:53:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:53:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:53:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 73,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:53:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:53:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:53:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 70,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:53:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:53:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 117,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:53:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 64,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:53:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 95,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:53:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 118,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:53:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 58,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:53:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 94,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:53:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-103",
+          "name": "Nadav Doron",
+          "age": 64,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "203C",
+          "reason": "Headache",
+          "admitted_at": "2025-05-27T17:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Yael Adler (Pulmonologist)",
+            "Amit Katz (Nurse)"
+          ],
+          "conditions": [
+            "Migraine",
+            "Hypertension"
+          ],
+          "medications": [
+            "Amlodipine 5 mg daily",
+            "Paracetamol 500 mg as needed"
+          ],
+          "allergies": [],
+          "pending_items": [
+            {
+              "item_id": "P-103-1",
+              "what": "Head CT report",
+              "role": "Radiologist"
+            }
+          ],
+          "appointments": [
+            {
+              "what": "Head CT",
+              "time": "2025-05-30T12:30:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0103"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 111,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:39:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:39:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:39:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:39:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 76,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:39:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:39:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:39:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 79,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:39:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:39:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:39:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 86,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:39:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:39:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:39:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 97,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:39:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:39:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:39:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 104,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:39:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:39:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-105",
+          "name": "Shira Feldman",
+          "age": 81,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "205A",
+          "reason": "Diabetes",
+          "admitted_at": "2025-05-22T03:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Avi Schwartz (Internal Medicine)",
+            "Sharon Baruh (Nurse)"
+          ],
+          "conditions": [
+            "Type 2 diabetes",
+            "Osteoarthritis"
+          ],
+          "medications": [
+            "Insulin glargine at night",
+            "Metformin 850 mg twice daily"
+          ],
+          "allergies": [
+            "Sulfa drugs"
+          ],
+          "pending_items": [
+            {
+              "item_id": "P-105-1",
+              "what": "Home care plan",
+              "role": "Social worker"
+            }
+          ],
+          "appointments": [
+            {
+              "what": "Social worker meeting",
+              "time": "2025-05-31T10:30:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "alone",
+            "caregiver_available": false,
+            "home_address": "Haifa",
+            "support_contacts": []
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 116,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:25:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:25:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:25:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 118,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:25:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 78,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:25:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:25:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 117,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:25:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 78,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:25:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:25:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:25:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 76,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:25:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:25:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:25:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 77,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:25:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:25:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 116,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:25:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 80,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:25:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:25:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-106",
+          "name": "Yoni Gilboa",
+          "age": 33,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "206D",
+          "reason": "Headache",
+          "admitted_at": "2025-05-28T22:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Rachel Kaplan (Internal Medicine)",
+            "Dr. Miriam Aaron (Endocrinologist)",
+            "Maya Rubin (Nurse)"
+          ],
+          "conditions": [
+            "Migraine"
+          ],
+          "medications": [
+            "Paracetamol 500 mg as needed"
+          ],
+          "allergies": [],
+          "pending_items": [],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Brother: 050-555-0106"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:18:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 79,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:18:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:18:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:18:00+00:00",
+              "diastolic": 68
+            },
+            {
+              "name": "HR",
+              "value": 76,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:18:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:18:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:18:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:18:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:18:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:18:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:18:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 99,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:18:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 109,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:18:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 70,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:18:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 99,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:18:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:18:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 66,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:18:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 99,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:18:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-107",
+          "name": "Leah Huri",
+          "age": 49,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "207B",
+          "reason": "Asthma",
+          "admitted_at": "2025-05-26T17:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Yael Adler (Pulmonologist)",
+            "Amit Katz (Nurse)"
+          ],
+          "conditions": [
+            "Asthma"
+          ],
+          "medications": [
+            "Salbutamol inhaler as needed",
+            "Budesonide inhaler twice daily"
+          ],
+          "allergies": [
+            "Aspirin"
+          ],
+          "pending_items": [],
+          "appointments": [
+            {
+              "what": "Lung clinic follow-up",
+              "time": "2025-06-06T08:30:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0107"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:11:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:11:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:11:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:11:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 70,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:11:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:11:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:11:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:11:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:11:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:11:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:11:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:11:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:11:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 73,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:11:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:11:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:11:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 72,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:11:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:11:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-109",
+          "name": "Aviv Menachem",
+          "age": 55,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "209C",
+          "reason": "Headache",
+          "admitted_at": "2025-05-29T03:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Avi Schwartz (Internal Medicine)",
+            "Sharon Baruh (Nurse)"
+          ],
+          "conditions": [
+            "Migraine"
+          ],
+          "medications": [
+            "Paracetamol 500 mg as needed"
+          ],
+          "allergies": null,
+          "pending_items": [
+            {
+              "item_id": "P-109-1",
+              "what": "Ride home",
+              "role": "Transport"
+            }
+          ],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Sister: 050-555-0109"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:47:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 70,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:47:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:47:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:47:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:47:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:47:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:47:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 72,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:47:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:47:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:47:00+00:00",
+              "diastolic": 68
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:47:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:47:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:47:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 78,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:47:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:47:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 111,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:47:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 78,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:47:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:47:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-110",
+          "name": "Omer Kaplan",
+          "age": 34,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "210B",
+          "reason": "Pneumonia",
+          "admitted_at": "2025-05-24T22:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Rachel Kaplan (Internal Medicine)",
+            "Dr. Miriam Aaron (Endocrinologist)",
+            "Maya Rubin (Nurse)"
+          ],
+          "conditions": [
+            "Pneumonia"
+          ],
+          "medications": [
+            "Amoxicillin 1 g three times daily"
+          ],
+          "allergies": [],
+          "pending_items": [
+            {
+              "item_id": "P-110-1",
+              "what": "Chest X-ray report",
+              "role": "Radiologist"
+            }
+          ],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0110"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:40:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 70,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:40:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:40:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:40:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:40:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:40:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:40:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 73,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:40:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:40:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:40:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:40:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:40:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:40:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 79,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:40:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:40:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:40:00+00:00",
+              "diastolic": 68
+            },
+            {
+              "name": "HR",
+              "value": 84,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:40:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:40:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-112",
+          "name": "Gal Melamed",
+          "age": 41,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "212C",
+          "reason": "Asthma",
+          "admitted_at": "2025-05-28T08:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Yael Adler (Pulmonologist)",
+            "Amit Katz (Nurse)"
+          ],
+          "conditions": [
+            "Asthma"
+          ],
+          "medications": [
+            "Salbutamol inhaler as needed",
+            "Budesonide inhaler twice daily"
+          ],
+          "allergies": [],
+          "pending_items": [],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0112"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:26:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 79,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:26:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:26:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 117,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:26:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 77,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:26:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:26:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:26:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 77,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:26:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:26:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:26:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 81,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:26:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 95,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:26:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 116,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:26:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:26:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 94,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:26:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:26:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:26:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 93,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:26:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-115",
+          "name": "Dana Poli",
+          "age": 70,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "215A",
+          "reason": "Pneumonia",
+          "admitted_at": "2025-05-25T17:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Avi Schwartz (Internal Medicine)",
+            "Sharon Baruh (Nurse)"
+          ],
+          "conditions": [
+            "Pneumonia",
+            "High cholesterol"
+          ],
+          "medications": [
+            "Ceftriaxone 1 g daily",
+            "Atorvastatin 40 mg at night"
+          ],
+          "allergies": [],
+          "pending_items": [
+            {
+              "item_id": "P-115-1",
+              "what": "Chest X-ray report",
+              "role": "Radiologist"
+            }
+          ],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Daughter: 050-555-0115"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 111,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:55:00+00:00",
+              "diastolic": 68
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:55:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:55:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 111,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:55:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:55:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:55:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:55:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 80,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:55:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:55:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:55:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 80,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:55:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 95,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:55:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 117,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:55:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 83,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:55:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 94,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:55:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 116,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:55:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 90,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:55:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 93,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:55:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-119",
+          "name": "Eden Tabiv",
+          "age": 84,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "219A",
+          "reason": "Diabetes",
+          "admitted_at": "2025-05-24T17:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Rachel Kaplan (Internal Medicine)",
+            "Dr. Miriam Aaron (Endocrinologist)",
+            "Maya Rubin (Nurse)"
+          ],
+          "conditions": [
+            "Type 2 diabetes",
+            "Hypothyroidism"
+          ],
+          "medications": [
+            "Metformin 850 mg twice daily",
+            "Levothyroxine 75 mcg daily"
+          ],
+          "allergies": [],
+          "pending_items": [
+            {
+              "item_id": "P-119-1",
+              "what": "Endocrinology consult",
+              "role": "Endocrinologist"
+            }
+          ],
+          "appointments": [
+            {
+              "what": "Endocrinology consult",
+              "time": "2025-05-30T13:30:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": false,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Son: 050-555-0119"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 111,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:27:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 76,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:27:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:27:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:27:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 76,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:27:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:27:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 111,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:27:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 80,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:27:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:27:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 108,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:27:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 81,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:27:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:27:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 108,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:27:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 87,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:27:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:27:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 108,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:27:00+00:00",
+              "diastolic": 68
+            },
+            {
+              "name": "HR",
+              "value": 90,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:27:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:27:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-121",
+          "name": "Hila Yochai",
+          "age": 50,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "221A",
+          "reason": "Asthma",
+          "admitted_at": "2025-05-28T03:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Yael Adler (Pulmonologist)",
+            "Amit Katz (Nurse)"
+          ],
+          "conditions": [
+            "Asthma"
+          ],
+          "medications": [
+            "Salbutamol inhaler as needed",
+            "Budesonide inhaler twice daily",
+            "Prednisone 40 mg daily"
+          ],
+          "allergies": [
+            "Peanuts"
+          ],
+          "pending_items": [],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0121"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 111,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:13:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 79,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:13:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:13:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:13:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 81,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:13:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:13:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:13:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 89,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:13:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 95,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:13:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 116,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:13:00+00:00",
+              "diastolic": 80
+            },
+            {
+              "name": "HR",
+              "value": 95,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:13:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 93,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:13:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 120,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:13:00+00:00",
+              "diastolic": 78
+            },
+            {
+              "name": "HR",
+              "value": 106,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:13:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 91,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:13:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 128,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:13:00+00:00",
+              "diastolic": 82
+            },
+            {
+              "name": "HR",
+              "value": 116,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:13:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 88,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:13:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-122",
+          "name": "Elad Epstein",
+          "age": 79,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "222C",
+          "reason": "Pneumonia",
+          "admitted_at": "2025-05-26T22:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Avi Schwartz (Internal Medicine)",
+            "Sharon Baruh (Nurse)"
+          ],
+          "conditions": [
+            "Pneumonia",
+            "COPD"
+          ],
+          "medications": [
+            "Ceftriaxone 1 g daily",
+            "Salbutamol inhaler as needed"
+          ],
+          "allergies": [
+            "Penicillin"
+          ],
+          "pending_items": [
+            {
+              "item_id": "P-122-1",
+              "what": "Sputum culture result",
+              "role": "Lab"
+            }
+          ],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Daughter: 050-555-0122"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 108,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:56:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 81,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:56:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:56:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 108,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:56:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 81,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:56:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:56:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 105,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:56:00+00:00",
+              "diastolic": 67
+            },
+            {
+              "name": "HR",
+              "value": 85,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:56:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 94,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:56:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 102,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:56:00+00:00",
+              "diastolic": 65
+            },
+            {
+              "name": "HR",
+              "value": 92,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:56:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 91,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:56:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 96,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:56:00+00:00",
+              "diastolic": 60
+            },
+            {
+              "name": "HR",
+              "value": 102,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:56:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 89,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:56:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 94,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:56:00+00:00",
+              "diastolic": 58
+            },
+            {
+              "name": "HR",
+              "value": 110,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:56:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 86,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:56:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-127",
+          "name": "Sapir Benishti",
+          "age": 66,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "227B",
+          "reason": "Asthma",
+          "admitted_at": "2025-05-25T17:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Rachel Kaplan (Internal Medicine)",
+            "Dr. Miriam Aaron (Endocrinologist)",
+            "Maya Rubin (Nurse)"
+          ],
+          "conditions": [
+            "Asthma",
+            "High cholesterol"
+          ],
+          "medications": [
+            "Salbutamol inhaler as needed",
+            "Atorvastatin 40 mg at night"
+          ],
+          "allergies": [],
+          "pending_items": [],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Son: 050-555-0127"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:21:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:21:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:21:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:21:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:21:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:21:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:21:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:21:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:21:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:21:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:21:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:21:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:21:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 85,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:21:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:21:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 116,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:21:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 88,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:21:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:21:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-129",
+          "name": "Ron Dahan",
+          "age": 38,
+          "ward_id": "A1",
+          "preferred_language": "hebrew",
+          "room": "229B",
+          "reason": "Diabetes",
+          "admitted_at": "2025-05-28T03:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Yael Adler (Pulmonologist)",
+            "Amit Katz (Nurse)"
+          ],
+          "conditions": [
+            "Type 1 diabetes"
+          ],
+          "medications": [
+            "Insulin pump"
+          ],
+          "allergies": [],
+          "pending_items": [],
+          "appointments": [
+            {
+              "what": "Diabetes clinic",
+              "time": "2025-06-04T08:30:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Sister: 050-555-0129"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 109,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:57:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:57:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:57:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 108,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:57:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 71,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:57:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:57:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:57:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:57:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:57:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:57:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 72,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:57:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:57:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 111,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:57:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 70,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:57:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:57:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:57:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 72,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:57:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 99,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:57:00+00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ward_id": "B1",
+      "name": "Cardiology",
+      "capacity": 9,
+      "patients": [
+        {
+          "patient_id": "P-100",
+          "name": "Liam Aharon",
+          "age": 90,
+          "ward_id": "B1",
+          "preferred_language": "hebrew",
+          "room": "200B",
+          "reason": "High blood pressure",
+          "admitted_at": "2025-05-26T08:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Sarah Cohen (Cardiologist)",
+            "Dr. Tali Ben-David (Radiologist)",
+            "Moshe Yaakov (Nurse)"
+          ],
+          "conditions": [
+            "Hypertension",
+            "Heart failure"
+          ],
+          "medications": [
+            "Amlodipine 5 mg daily",
+            "Furosemide 40 mg daily"
+          ],
+          "allergies": [
+            "Penicillin"
+          ],
+          "pending_items": [
+            {
+              "item_id": "P-100-1",
+              "what": "Echocardiogram result",
+              "role": "Cardiologist"
+            }
+          ],
+          "appointments": [
+            {
+              "what": "Echocardiogram",
+              "time": "2025-05-30T11:00:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Daughter: 050-555-0100"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T12:00:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 76,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T12:00:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T12:00:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 116,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T16:00:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 80,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T16:00:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T16:00:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 123,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T20:00:00+00:00",
+              "diastolic": 77
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T20:00:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 94,
+              "unit": "%",
+              "timestamp": "2025-05-29T20:00:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 137,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T00:00:00+00:00",
+              "diastolic": 83
+            },
+            {
+              "name": "HR",
+              "value": 89,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T00:00:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 92,
+              "unit": "%",
+              "timestamp": "2025-05-30T00:00:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 150,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T04:00:00+00:00",
+              "diastolic": 93
+            },
+            {
+              "name": "HR",
+              "value": 100,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T04:00:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 90,
+              "unit": "%",
+              "timestamp": "2025-05-30T04:00:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 162,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T08:00:00+00:00",
+              "diastolic": 98
+            },
+            {
+              "name": "HR",
+              "value": 108,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T08:00:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 87,
+              "unit": "%",
+              "timestamp": "2025-05-30T08:00:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-102",
+          "name": "Amit Cohen",
+          "age": 56,
+          "ward_id": "B1",
+          "preferred_language": "hebrew",
+          "room": "202B",
+          "reason": "Chest pain",
+          "admitted_at": "2025-05-28T22:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Daniel Barak (Cardiologist)",
+            "Rachel Kats (Nurse)"
+          ],
+          "conditions": [
+            "Chest pain under investigation",
+            "High cholesterol"
+          ],
+          "medications": [
+            "Aspirin 100 mg daily",
+            "Atorvastatin 40 mg at night"
+          ],
+          "allergies": [],
+          "pending_items": [
+            {
+              "item_id": "P-102-1",
+              "what": "Second troponin blood test",
+              "role": "Lab"
+            }
+          ],
+          "appointments": [
+            {
+              "what": "Cardiac catheterization",
+              "time": "2025-05-30T10:00:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0102"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:46:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 80,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:46:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:46:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:46:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:46:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:46:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 120,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:46:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 87,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:46:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:46:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 123,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:46:00+00:00",
+              "diastolic": 80
+            },
+            {
+              "name": "HR",
+              "value": 96,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:46:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 95,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:46:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 132,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:46:00+00:00",
+              "diastolic": 84
+            },
+            {
+              "name": "HR",
+              "value": 103,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:46:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 93,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:46:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 138,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:46:00+00:00",
+              "diastolic": 88
+            },
+            {
+              "name": "HR",
+              "value": 112,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:46:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 91,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:46:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-108",
+          "name": "Ziv Cohen",
+          "age": 56,
+          "ward_id": "B1",
+          "preferred_language": "hebrew",
+          "room": "208B",
+          "reason": "Observation after fainting",
+          "admitted_at": "2025-05-29T08:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Sarah Cohen (Cardiologist)",
+            "Moshe Yaakov (Nurse)"
+          ],
+          "conditions": [],
+          "medications": [],
+          "allergies": [],
+          "pending_items": [],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0108"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:54:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 76,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:54:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:54:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:54:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:54:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:54:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:54:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 72,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:54:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:54:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:54:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 70,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:54:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:54:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:54:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 65,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:54:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:54:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:54:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 64,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:54:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:54:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-114",
+          "name": "Bar Ohad",
+          "age": 50,
+          "ward_id": "B1",
+          "preferred_language": "hebrew",
+          "room": "214C",
+          "reason": "Irregular heartbeat",
+          "admitted_at": "2025-05-26T22:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Daniel Barak (Cardiologist)",
+            "Dr. Tali Ben-David (Radiologist)",
+            "Rachel Kats (Nurse)"
+          ],
+          "conditions": [
+            "Atrial fibrillation"
+          ],
+          "medications": [
+            "Apixaban 5 mg twice daily",
+            "Bisoprolol 2.5 mg daily"
+          ],
+          "allergies": [],
+          "pending_items": [
+            {
+              "item_id": "P-114-1",
+              "what": "Cardiology review",
+              "role": "Cardiologist"
+            }
+          ],
+          "appointments": [
+            {
+              "what": "Heart rhythm check",
+              "time": "2025-05-30T14:00:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Brother: 050-555-0114"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:12:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 80,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:12:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:12:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 109,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:12:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 80,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:12:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:12:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:12:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 86,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:12:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:12:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:12:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 93,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:12:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:12:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:12:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 100,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:12:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:12:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:12:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 106,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:12:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:12:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-117",
+          "name": "Kfir Ronen",
+          "age": 39,
+          "ward_id": "B1",
+          "preferred_language": "hebrew",
+          "room": "217A",
+          "reason": "High blood pressure",
+          "admitted_at": "2025-05-28T03:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Sarah Cohen (Cardiologist)",
+            "Moshe Yaakov (Nurse)"
+          ],
+          "conditions": [
+            "Hypertension"
+          ],
+          "medications": [
+            "Amlodipine 5 mg daily"
+          ],
+          "allergies": [],
+          "pending_items": [],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0117"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 108,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:41:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 79,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:41:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:41:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:41:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:41:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:41:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 117,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:41:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 83,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:41:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:41:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 121,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:41:00+00:00",
+              "diastolic": 80
+            },
+            {
+              "name": "HR",
+              "value": 84,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:41:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:41:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 125,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:41:00+00:00",
+              "diastolic": 80
+            },
+            {
+              "name": "HR",
+              "value": 88,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:41:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 99,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:41:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 134,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:41:00+00:00",
+              "diastolic": 86
+            },
+            {
+              "name": "HR",
+              "value": 88,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:41:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 99,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:41:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-123",
+          "name": "Yuval Haruv",
+          "age": 38,
+          "ward_id": "B1",
+          "preferred_language": "hebrew",
+          "room": "223A",
+          "reason": "Chest pain",
+          "admitted_at": "2025-05-28T17:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Daniel Barak (Cardiologist)",
+            "Rachel Kats (Nurse)"
+          ],
+          "conditions": [
+            "Chest pain under investigation"
+          ],
+          "medications": [
+            "Aspirin 100 mg daily"
+          ],
+          "allergies": [],
+          "pending_items": [
+            {
+              "item_id": "P-123-1",
+              "what": "Stress test",
+              "role": "Cardiologist"
+            }
+          ],
+          "appointments": [
+            {
+              "what": "Stress test",
+              "time": "2025-05-30T15:30:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0123"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:49:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:49:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:49:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:49:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 81,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:49:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:49:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:49:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:49:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:49:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 118,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:49:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 83,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:49:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:49:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 119,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:49:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 86,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:49:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:49:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 118,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:49:00+00:00",
+              "diastolic": 78
+            },
+            {
+              "name": "HR",
+              "value": 92,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:49:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:49:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-124",
+          "name": "Alon Adam",
+          "age": 79,
+          "ward_id": "B1",
+          "preferred_language": "hebrew",
+          "room": "224D",
+          "reason": "Heart failure",
+          "admitted_at": "2025-05-24T08:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Sarah Cohen (Cardiologist)",
+            "Dr. Tali Ben-David (Radiologist)",
+            "Moshe Yaakov (Nurse)"
+          ],
+          "conditions": [
+            "Heart failure",
+            "Hypertension"
+          ],
+          "medications": [
+            "Furosemide 40 mg daily",
+            "Ramipril 5 mg daily"
+          ],
+          "allergies": [],
+          "pending_items": [],
+          "appointments": [
+            {
+              "what": "Echocardiogram",
+              "time": "2025-05-31T08:00:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Son: 050-555-0124"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:42:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 80,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:42:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:42:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:42:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 78,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:42:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:42:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 119,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:42:00+00:00",
+              "diastolic": 77
+            },
+            {
+              "name": "HR",
+              "value": 83,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:42:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:42:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 126,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:42:00+00:00",
+              "diastolic": 79
+            },
+            {
+              "name": "HR",
+              "value": 89,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:42:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:42:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 130,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:42:00+00:00",
+              "diastolic": 87
+            },
+            {
+              "name": "HR",
+              "value": 93,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:42:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 94,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:42:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 142,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:42:00+00:00",
+              "diastolic": 90
+            },
+            {
+              "name": "HR",
+              "value": 96,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:42:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 94,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:42:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-126",
+          "name": "Eli Aharon",
+          "age": 51,
+          "ward_id": "B1",
+          "preferred_language": "hebrew",
+          "room": "226C",
+          "reason": "High blood pressure",
+          "admitted_at": "2025-05-26T22:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Daniel Barak (Cardiologist)",
+            "Rachel Kats (Nurse)"
+          ],
+          "conditions": [
+            "Hypertension"
+          ],
+          "medications": [
+            "Amlodipine 5 mg daily",
+            "Ramipril 5 mg daily"
+          ],
+          "allergies": [],
+          "pending_items": [],
+          "appointments": [
+            {
+              "what": "Blood pressure clinic",
+              "time": "2025-06-13T08:00:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0126"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 111,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:28:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 71,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:28:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:28:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:28:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:28:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:28:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:28:00+00:00",
+              "diastolic": 77
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:28:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:28:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 116,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:28:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 77,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:28:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:28:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 119,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:28:00+00:00",
+              "diastolic": 78
+            },
+            {
+              "name": "HR",
+              "value": 81,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:28:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:28:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 118,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:28:00+00:00",
+              "diastolic": 78
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:28:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:28:00+00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ward_id": "C1",
+      "name": "Surgery",
+      "capacity": 12,
+      "patients": [
+        {
+          "patient_id": "P-104",
+          "name": "Tamar Eliya",
+          "age": 40,
+          "ward_id": "C1",
+          "preferred_language": "hebrew",
+          "room": "204C",
+          "reason": "Back pain",
+          "admitted_at": "2025-05-28T08:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Jonathan Levi (Orthopedic Surgeon)",
+            "Dr. Noam Eli (Anesthesiologist)",
+            "Lior Shitrit (Nurse)"
+          ],
+          "conditions": [
+            "Lower back pain"
+          ],
+          "medications": [
+            "Ibuprofen 400 mg as needed"
+          ],
+          "allergies": [],
+          "pending_items": [],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0104"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:32:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:32:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:32:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:32:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 72,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:32:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:32:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:32:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:32:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:32:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:32:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:32:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:32:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 109,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:32:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:32:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:32:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 108,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:32:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 76,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:32:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:32:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-111",
+          "name": "Tal Leibovitch",
+          "age": 83,
+          "ward_id": "C1",
+          "preferred_language": "hebrew",
+          "room": "211A",
+          "reason": "Surgery recovery",
+          "admitted_at": "2025-05-22T17:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Leah Greenberg (Surgeon)",
+            "Leah Shalom (Nurse)"
+          ],
+          "conditions": [
+            "Hip replacement",
+            "Hypertension"
+          ],
+          "medications": [
+            "Paracetamol 1 g every 8 hours",
+            "Enoxaparin 40 mg daily",
+            "Amlodipine 5 mg daily"
+          ],
+          "allergies": [],
+          "pending_items": [
+            {
+              "item_id": "P-111-1",
+              "what": "Walking assessment",
+              "role": "Physiotherapist"
+            }
+          ],
+          "appointments": [
+            {
+              "what": "Physiotherapy",
+              "time": "2025-05-30T12:30:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Son: 050-555-0111"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:33:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 73,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:33:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:33:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:33:00+00:00",
+              "diastolic": 68
+            },
+            {
+              "name": "HR",
+              "value": 77,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:33:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:33:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:33:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:33:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:33:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 109,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:33:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 88,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:33:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:33:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 108,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:33:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 92,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:33:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 95,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:33:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 104,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:33:00+00:00",
+              "diastolic": 66
+            },
+            {
+              "name": "HR",
+              "value": 102,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:33:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 95,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:33:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-113",
+          "name": "Noga Noy",
+          "age": 39,
+          "ward_id": "C1",
+          "preferred_language": "hebrew",
+          "room": "213A",
+          "reason": "Surgery recovery",
+          "admitted_at": "2025-05-28T03:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Jonathan Levi (Orthopedic Surgeon)",
+            "Lior Shitrit (Nurse)"
+          ],
+          "conditions": [
+            "Appendix removed"
+          ],
+          "medications": [
+            "Paracetamol 1 g every 8 hours"
+          ],
+          "allergies": [
+            "Latex"
+          ],
+          "pending_items": [],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0113"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:19:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 70,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:19:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:19:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:19:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 73,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:19:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:19:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:19:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 81,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:19:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:19:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:19:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 88,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:19:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:19:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:19:00+00:00",
+              "diastolic": 69
+            },
+            {
+              "name": "HR",
+              "value": 97,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:19:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:19:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:19:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 103,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:19:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:19:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-116",
+          "name": "Itay Kadima",
+          "age": 78,
+          "ward_id": "C1",
+          "preferred_language": "hebrew",
+          "room": "216D",
+          "reason": "Back pain",
+          "admitted_at": "2025-05-21T08:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Leah Greenberg (Surgeon)",
+            "Dr. Noam Eli (Anesthesiologist)",
+            "Leah Shalom (Nurse)"
+          ],
+          "conditions": [
+            "Spinal stenosis",
+            "Hypertension"
+          ],
+          "medications": [
+            "Paracetamol 1 g every 8 hours",
+            "Amlodipine 5 mg daily"
+          ],
+          "allergies": [],
+          "pending_items": [
+            {
+              "item_id": "P-116-1",
+              "what": "Rehabilitation place",
+              "role": "Social worker"
+            },
+            {
+              "item_id": "P-116-2",
+              "what": "Walking assessment",
+              "role": "Physiotherapist"
+            }
+          ],
+          "appointments": [
+            {
+              "what": "Social worker meeting",
+              "time": "2025-05-31T12:00:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "alone",
+            "caregiver_available": false,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Sister: 050-555-0116"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:48:00+00:00",
+              "diastolic": 77
+            },
+            {
+              "name": "HR",
+              "value": 73,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:48:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:48:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 109,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:48:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 71,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:48:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:48:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:48:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 69,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:48:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:48:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 114,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:48:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 68,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:48:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:48:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:48:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 67,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:48:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:48:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 118,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:48:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 68,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:48:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:48:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-118",
+          "name": "Sivan Shem-tov",
+          "age": 41,
+          "ward_id": "C1",
+          "preferred_language": "hebrew",
+          "room": "218D",
+          "reason": "Surgery recovery",
+          "admitted_at": "2025-05-27T22:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Jonathan Levi (Orthopedic Surgeon)",
+            "Lior Shitrit (Nurse)"
+          ],
+          "conditions": [
+            "Gallbladder removed"
+          ],
+          "medications": [
+            "Paracetamol 1 g every 8 hours",
+            "Enoxaparin 40 mg daily"
+          ],
+          "allergies": [],
+          "pending_items": [
+            {
+              "item_id": "P-118-1",
+              "what": "Discharge prescription",
+              "role": "Pharmacist"
+            }
+          ],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0118"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 107,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:34:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 79,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:34:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:34:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 108,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:34:00+00:00",
+              "diastolic": 76
+            },
+            {
+              "name": "HR",
+              "value": 81,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:34:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:34:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 109,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:34:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:34:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:34:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:34:00+00:00",
+              "diastolic": 77
+            },
+            {
+              "name": "HR",
+              "value": 79,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:34:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:34:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:34:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 79,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:34:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:34:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 116,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:34:00+00:00",
+              "diastolic": 74
+            },
+            {
+              "name": "HR",
+              "value": 80,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:34:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:34:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-120",
+          "name": "Tom Omer",
+          "age": 61,
+          "ward_id": "C1",
+          "preferred_language": "hebrew",
+          "room": "220D",
+          "reason": "Surgery recovery",
+          "admitted_at": "2025-05-27T08:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Leah Greenberg (Surgeon)",
+            "Leah Shalom (Nurse)"
+          ],
+          "conditions": [
+            "Bowel surgery",
+            "Type 2 diabetes"
+          ],
+          "medications": [
+            "Paracetamol 1 g every 8 hours",
+            "Enoxaparin 40 mg daily",
+            "Metformin 850 mg twice daily"
+          ],
+          "allergies": [],
+          "pending_items": [
+            {
+              "item_id": "P-120-1",
+              "what": "Blood culture result",
+              "role": "Lab"
+            }
+          ],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Daughter: 050-555-0120"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 111,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:20:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 77,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:20:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:20:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:20:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 82,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:20:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 96,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:20:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 107,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:20:00+00:00",
+              "diastolic": 65
+            },
+            {
+              "name": "HR",
+              "value": 88,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:20:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 95,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:20:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 100,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:20:00+00:00",
+              "diastolic": 61
+            },
+            {
+              "name": "HR",
+              "value": 98,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:20:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 94,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:20:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 90,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:20:00+00:00",
+              "diastolic": 59
+            },
+            {
+              "name": "HR",
+              "value": 105,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:20:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 93,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:20:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 84,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:20:00+00:00",
+              "diastolic": 52
+            },
+            {
+              "name": "HR",
+              "value": 118,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:20:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 91,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:20:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-125",
+          "name": "Rotem Ziv",
+          "age": 61,
+          "ward_id": "C1",
+          "preferred_language": "hebrew",
+          "room": "225A",
+          "reason": "Fracture",
+          "admitted_at": "2025-05-29T03:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Jonathan Levi (Orthopedic Surgeon)",
+            "Dr. Noam Eli (Anesthesiologist)",
+            "Lior Shitrit (Nurse)"
+          ],
+          "conditions": [
+            "Wrist fracture"
+          ],
+          "medications": [
+            "Paracetamol 1 g every 8 hours"
+          ],
+          "allergies": [],
+          "pending_items": [],
+          "appointments": [
+            {
+              "what": "Cast check",
+              "time": "2025-06-13T08:30:00+00:00"
+            }
+          ],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0125"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:35:00+00:00",
+              "diastolic": 75
+            },
+            {
+              "name": "HR",
+              "value": 71,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:35:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:35:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:35:00+00:00",
+              "diastolic": 73
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:35:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:35:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 117,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:35:00+00:00",
+              "diastolic": 78
+            },
+            {
+              "name": "HR",
+              "value": 71,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:35:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:35:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 113,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:35:00+00:00",
+              "diastolic": 77
+            },
+            {
+              "name": "HR",
+              "value": 73,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:35:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:35:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 118,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:35:00+00:00",
+              "diastolic": 77
+            },
+            {
+              "name": "HR",
+              "value": 76,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:35:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:35:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 118,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:35:00+00:00",
+              "diastolic": 78
+            },
+            {
+              "name": "HR",
+              "value": 74,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:35:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:35:00+00:00"
+            }
+          ]
+        },
+        {
+          "patient_id": "P-128",
+          "name": "Yoav Benihai",
+          "age": 61,
+          "ward_id": "C1",
+          "preferred_language": "hebrew",
+          "room": "228A",
+          "reason": "Surgery recovery",
+          "admitted_at": "2025-05-29T08:00:00+00:00",
+          "assigned_staff": [
+            "Dr. Leah Greenberg (Surgeon)",
+            "Leah Shalom (Nurse)"
+          ],
+          "conditions": [
+            "Hernia repair"
+          ],
+          "medications": [
+            "Paracetamol 1 g every 8 hours"
+          ],
+          "allergies": [],
+          "pending_items": [],
+          "appointments": [],
+          "social_profile": {
+            "living_situation": "family",
+            "caregiver_available": true,
+            "home_address": "Haifa",
+            "support_contacts": [
+              "Spouse: 050-555-0128"
+            ]
+          },
+          "vitals": [
+            {
+              "name": "BP",
+              "value": 115,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T11:14:00+00:00",
+              "diastolic": 68
+            },
+            {
+              "name": "HR",
+              "value": 72,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T11:14:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T11:14:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 116,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T15:14:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 73,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T15:14:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T15:14:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 112,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T19:14:00+00:00",
+              "diastolic": 71
+            },
+            {
+              "name": "HR",
+              "value": 73,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T19:14:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 97,
+              "unit": "%",
+              "timestamp": "2025-05-29T19:14:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 111,
+              "unit": "mmHg",
+              "timestamp": "2025-05-29T23:14:00+00:00",
+              "diastolic": 72
+            },
+            {
+              "name": "HR",
+              "value": 73,
+              "unit": "bpm",
+              "timestamp": "2025-05-29T23:14:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-29T23:14:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T03:14:00+00:00",
+              "diastolic": 68
+            },
+            {
+              "name": "HR",
+              "value": 75,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T03:14:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-30T03:14:00+00:00"
+            },
+            {
+              "name": "BP",
+              "value": 110,
+              "unit": "mmHg",
+              "timestamp": "2025-05-30T07:14:00+00:00",
+              "diastolic": 70
+            },
+            {
+              "name": "HR",
+              "value": 78,
+              "unit": "bpm",
+              "timestamp": "2025-05-30T07:14:00+00:00"
+            },
+            {
+              "name": "SpO2",
+              "value": 98,
+              "unit": "%",
+              "timestamp": "2025-05-30T07:14:00+00:00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

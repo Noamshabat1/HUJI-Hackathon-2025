@@ -1,26 +1,23 @@
 """
 Patient Entity
-Aggregates demographics, vitals, medical record, language, and social profile.
+Aggregates demographics, vitals, medical details, language, and social profile.
 
 Key public methods
 ------------------
-get_current_vitals()      -> List[VitalSign]
-update_status()           -> 'stable' | 'unstable'
-load_full_history()       -> None  (populates self.vitals / self.record)
+get_current_vitals()      -> List[VitalSign]  (the latest reading of each type)
+update_status()           -> 'urgent' | 'pending' | 'ready_for_discharge'
 compute_risk_score()      -> float (0-1)
-refresh_data()            -> None  (force-reload from EMR)
-
-The heavy lifting (I/O and LLM) is delegated to services,
-so this class stays pure-Python and testable.
 """
 
 from __future__ import annotations
-from typing import List, Optional
+from datetime import datetime, timezone
+from typing import Dict, List, Optional
 
-from services.EMRConnector import EMRConnector
 from entities.VitalSign import VitalSign
-from entities.MedicalRecord import MedicalRecord
 from entities.SocialProfile import SocialProfile
+
+# How much further from normal a reading has to move to count as getting worse
+_WORSENING_STEP = {"BP": 20, "HR": 10, "SpO2": 3, "Temp": 0.5}
 
 
 class Patient:
@@ -37,7 +34,13 @@ class Patient:
             room: str,
             reason: str,
             social_profile: Optional[SocialProfile] = None,
-            assigned_staff: Optional[List[str]] = None
+            assigned_staff: Optional[List[str]] = None,
+            conditions: Optional[List[str]] = None,
+            medications: Optional[List[str]] = None,
+            allergies: Optional[List[str]] = None,
+            pending_items: Optional[List[Dict[str, str]]] = None,
+            appointments: Optional[List[Dict[str, str]]] = None,
+            admitted_at: Optional[str] = None
     ):
         self.patient_id = patient_id
         self.room = room
@@ -48,60 +51,93 @@ class Patient:
         self.reason = reason
         self.social_profile = social_profile or SocialProfile.default()
         self.assigned_staff: List[str] = assigned_staff or []
-        self.vitals: List[VitalSign] = []  # populated via load_full_history()
-        self.record: Optional[MedicalRecord] = None
+        self.vitals: List[VitalSign] = []
+        # None means "not recorded", which is not the same as an empty list
+        self.conditions = conditions
+        self.medications = medications
+        self.allergies = allergies
+        # What the patient is still waiting for: [{item_id, what, role}]
+        self.pending_items = pending_items or []
+        self.appointments = appointments or []  # [{what, time}]
+        self.admitted_at = admitted_at or datetime.now(timezone.utc).isoformat()
 
     # ------------------------------------------------------------------------
     # Simple getters
     # ------------------------------------------------------------------------
     def get_current_vitals(self) -> List[VitalSign]:
-        """Return the most recent vital-sign readings."""
-        return self.vitals
+        """Return the latest reading of each vital-sign type."""
+        latest = {}
+        for reading in sorted(self.vitals, key=lambda v: v.taken_at()):
+            latest[reading.type] = reading
+        return list(latest.values())
+
+    def abnormal_vitals(self) -> List[VitalSign]:
+        """The latest readings that are outside their normal range."""
+        return [v for v in self.get_current_vitals() if not v.is_within_normal_range()]
+
+    def worsening_vitals(self) -> List[str]:
+        """
+        Types whose latest reading is abnormal and clearly further from normal
+        than it was two readings earlier.
+        """
+        worse = []
+        for latest in self.abnormal_vitals():
+            series = sorted((v for v in self.vitals if v.type == latest.type), key=lambda v: v.taken_at())
+            if len(series) < 3:
+                continue
+            change = latest.distance_from_normal() - series[-3].distance_from_normal()
+            if change >= _WORSENING_STEP.get(latest.type, float("inf")):
+                worse.append(latest.type)
+        return worse
+
+    def complete_item(self, item_id: str) -> Optional[Dict[str, str]]:
+        """Take a finished item off the waiting list and return it."""
+        for item in self.pending_items:
+            if item["item_id"] == item_id:
+                self.pending_items.remove(item)
+                return item
+        return None
+
+    def discharge_blockers(self) -> List[Dict[str, str]]:
+        """Every reason the patient can't go home yet, and who can solve it."""
+        blockers = [{"kind": "item", **item} for item in self.pending_items]
+        blockers += [
+            {"kind": "vital", "what": f"{v.type} is {v.display()}", "role": "Doctor"}
+            for v in self.abnormal_vitals()
+        ]
+        if not self.vitals:
+            blockers.append({"kind": "vital", "what": "No vitals recorded yet", "role": "Nurse"})
+        if self.social_profile.needs_social_work_referral():
+            blockers.append({"kind": "social", "what": "No support at home", "role": "Social worker"})
+        return blockers
+
+    def days_in_hospital(self) -> float:
+        stay = datetime.now(timezone.utc) - datetime.fromisoformat(self.admitted_at.replace("Z", "+00:00"))
+        return round(stay.total_seconds() / 86400, 1)
+
+    def add_vitals(self, readings: List[VitalSign]) -> None:
+        """Add new readings and keep the earlier ones for the charts."""
+        self.vitals.extend(readings)
 
     # ------------------------------------------------------------------------
     # Derived helpers
     # ------------------------------------------------------------------------
     def update_status(self) -> str:
-        abnormal = [v for v in self.vitals if not v.is_within_normal_range()]
-        risk = self.compute_risk_score()
-
-        if len(abnormal) >= 3:
+        if len(self.abnormal_vitals()) >= 3 or self.worsening_vitals():
             return "urgent"
-        elif risk < 0.04:
+        if not self.discharge_blockers():
             return "ready_for_discharge"
-        else:
-            return "pending"
+        return "pending"
 
     # ------------------------------------------------------------------------
-    # Data-loading helpers
-    # ------------------------------------------------------------------------
-    def load_full_history(self) -> None:
-        """
-        Fetch **all** patient data (vitals + EMR notes) from the EMRConnector
-        and populate the object's fields.
-        """
-        emr_data = EMRConnector.fetch_patient_snapshot(self.patient_id)
-
-        # Expecting the connector to hand back dicts we can hydrate into objects
-        self.vitals = [VitalSign(**vs) for vs in emr_data["vitals"]]
-        self.record = MedicalRecord(**emr_data["record"])
-
-    def refresh_data(self) -> None:
-        """
-        Force a re-pull from the EMR (could be throttled/cached inside EMRConnector).
-        Useful for real-time demo button: 'Refresh'.
-        """
-        self.load_full_history()
-
-    # ------------------------------------------------------------------------
-    # Risk scoring (demo heuristic)
+    # Risk scoring
     # ------------------------------------------------------------------------
     def compute_risk_score(self) -> float:
         """
-        Very lightweight heuristic for demo purposes.
+        A simple rule-based score, not a trained model and not medical advice.
 
         • +0.15 if patient > 75
-        • +0.10 per abnormal vital sign (up to 3)
+        • +0.10 per abnormal vital sign (latest readings, up to 3)
         • +0.10 if social profile still needs a social-work referral
         • Clamp to [0, 1]
         """
@@ -112,41 +148,49 @@ class Patient:
             score += 0.15
 
         # vitals penalty
-        abnormal_count = sum(
-            not v.is_within_normal_range() for v in self.vitals[:3]
-        )
-        score += 0.10 * abnormal_count
+        score += 0.10 * min(len(self.abnormal_vitals()), 3)
 
         # new: social-readiness penalty
         if self.social_profile and self.social_profile.needs_social_work_referral():
             score += 0.10
 
-        return min(score, 1.0)
+        return round(min(score, 1.0), 2)
 
-    def to_dict(self) -> dict:
+    def to_record(self) -> dict:
+        """What is stored: only what was entered, never what the code works out."""
         return {
             "patient_id": self.patient_id,
             "name": self.name,
             "age": self.age,
             "ward_id": self.ward_id,
             "preferred_language": self.preferred_language,
+            "room": self.room,
+            "reason": self.reason,
+            "admitted_at": self.admitted_at,
+            "assigned_staff": self.assigned_staff,
+            "conditions": self.conditions,
+            "medications": self.medications,
+            "allergies": self.allergies,
+            "pending_items": self.pending_items,
+            "appointments": self.appointments,
+            "social_profile": self.social_profile.to_dict(),
+            "vitals": [v.to_dict() for v in self.vitals],
+        }
+
+    def to_dict(self) -> dict:
+        """The stored record plus everything worked out from it."""
+        return {
+            **self.to_record(),
             "status": self.update_status(),
             "risk_score": self.compute_risk_score(),
-            "room": self.room,  # ✅ include room
-            "reason": self.reason,  # ✅ include reason
-            "assigned_staff": self.assigned_staff,  # ✅ include staff
-            "vitals": [v.to_dict() for v in self.vitals],
-            "social_profile": {
-                **self.social_profile.to_dict(),
-                "support_contacts": self.social_profile.get_support_contacts()
-            }
+            "abnormal_vitals": [v.type for v in self.abnormal_vitals()],
+            "worsening_vitals": self.worsening_vitals(),
+            "blockers": self.discharge_blockers(),
+            "days_in_hospital": self.days_in_hospital(),
         }
 
     @staticmethod
     def from_dict(data: dict) -> Patient:
-        social_dict = data["social_profile"].copy()
-        social_dict.pop("support_contacts", None)  # ← THIS LINE avoids the crash
-
         patient = Patient(
             patient_id=data["patient_id"],
             name=data["name"],
@@ -155,7 +199,13 @@ class Patient:
             preferred_language=data["preferred_language"],
             room=data.get("room", "N/A"),
             reason=data.get("reason", "N/A"),
-            social_profile=SocialProfile(**social_dict),
+            social_profile=SocialProfile(**data["social_profile"]),
+            conditions=data.get("conditions"),
+            medications=data.get("medications"),
+            allergies=data.get("allergies"),
+            pending_items=data.get("pending_items"),
+            appointments=data.get("appointments"),
+            admitted_at=data.get("admitted_at"),
         )
 
         patient.vitals = [
@@ -163,44 +213,10 @@ class Patient:
                 timestamp=v["timestamp"],
                 type=v["name"],
                 value=v["value"],
-                unit=v.get("unit", "")  # fallback if old file has no "unit"
+                unit=v.get("unit", ""),  # fallback if old file has no "unit"
+                diastolic=v.get("diastolic"),
             )
             for v in data.get("vitals", [])
         ]
         patient.assigned_staff = data.get("assigned_staff", [])
         return patient
-
-
-# ---------------------------------------------------------------------------
-# Quick factory for unit-test / demo convenience
-# ---------------------------------------------------------------------------
-from datetime import datetime, timezone
-from entities.SocialProfile import SocialProfile
-
-
-def demo_patient_stub(pid: str = "P-001") -> Patient:
-    """
-    Return a ready-to-use Patient with:
-      • normal vitals (BP, HR, SpO2)
-      • empty medical record
-      • neutral social profile
-    """
-    now = datetime.now(timezone.utc).isoformat()  # ISO-8601 with “Z”
-
-    patient = Patient(
-        patient_id=pid,
-        name="John Doe",
-        age=63,
-        ward_id="A1",
-        preferred_language="en",
-        social_profile=SocialProfile.default(),
-    )
-
-    patient.vitals = [
-        VitalSign(timestamp=now, type="BP", value=110),  # systolic
-        VitalSign(timestamp=now, type="HR", value=72),
-        VitalSign(timestamp=now, type="SpO2", value=98),
-    ]
-
-    patient.record = MedicalRecord(diagnosis="Pneumonia", notes=[])
-    return patient

@@ -1,206 +1,89 @@
 """
 LLMService
 
-A specialized service for medical-focused interactions using Google's Gemini AI models.
-Provides:
-  - summarize_clinical_notes()
-  - generate_justification()
-  - translate()
-  - chat()
-  - load_model()
-  - health_check()
-"""
-import logging
+Answers questions about one patient, from that patient's record only.
+Every question is sent on its own with the record and this conversation, so
+nothing from one patient can reach the answer about another.
 
-logger = logging.getLogger("uvicorn.error")
-import google.generativeai as genai
-from google.oauth2 import service_account
-from typing import Dict, Any, List
-import os
+The patient's name, address, contacts and staff names are not sent to the AI.
+"""
+import re
+from typing import Dict, List, Optional
+
+from entities.Patient import Patient
+from services.ai_providers import AIProvider, Conversation, choose_provider
+from services.record_answers import answer_from_record
+
+INSTRUCTIONS = """You help hospital staff read one patient's record.
+Answer only from the record below. If the record doesn't hold the answer, say so.
+Never invent a value, and don't decide on treatment: that is for the doctor.
+Keep it short and clear. Answer in {language}.
+
+RECORD
+{record}"""
 
 
 class LLMService:
-    # Available Gemini models with descriptions
-    AVAILABLE_MODELS = {
-        "gemini-1.5-flash": "Fast and versatile (recommended for general medical queries)",
-        "gemini-1.5-pro": "Complex medical reasoning tasks",
-        "gemini-2.0-flash": "Newest multimodal, fastest response time",
-        "gemini-2.0-flash-lite": "Most cost-efficient for basic medical tasks",
-        "gemini-2.5-flash-preview-05-20": "Best price-performance with medical thinking capabilities",
-        "gemini-2.5-pro-preview-05-06": "Most powerful for complex medical reasoning"
-    }
+    def __init__(self, provider: Optional[AIProvider] = None):
+        self.provider = provider or choose_provider()
 
-    def __init__(self, model_name: str = "gemini-2.5-flash-preview-05-20"):
-        """Initialize the LLM service with Gemini.
+    def info(self) -> Dict[str, Optional[str]]:
+        if self.provider is None:
+            return {"provider": "record", "model": None}
+        return {"provider": self.provider.name, "model": self.provider.model}
 
-        Args:
-            model_name: The Gemini model to use. Defaults to gemini-1.5-pro for medical tasks.
-        """
-        self._initialize_gemini(model_name)
+    def chat(self, patient: Patient, message: str, language: str, history: Conversation) -> str:
+        if self.provider is None:
+            return answer_from_record(patient, message, language)
 
-    def _initialize_gemini(self, model_name: str):
-        """Initialize Gemini with the specified model."""
-        if model_name not in self.AVAILABLE_MODELS:
-            raise ValueError(f"Invalid model. Available models: {list(self.AVAILABLE_MODELS.keys())}")
+        instructions = INSTRUCTIONS.format(language=language.capitalize(), record=describe(patient))
+        conversation = [
+            {"role": turn["role"], "text": hide_name(turn["text"], patient.name)}
+            for turn in [*history, {"role": "user", "text": message}]
+        ]
+        return self.provider.answer(instructions, conversation)
 
-        try:
-            # Put your Gemini API key here
-            genai.configure(api_key="YOUR_API_KEY_HERE")
 
-            # Initialize model and chat
-            self.model = genai.GenerativeModel(model_name)
-            self._chat_session = self.model.start_chat(history=[])
-            self.model_name = model_name
-        except Exception as e:
-            raise Exception(f"Failed to initialize Gemini: {e}")
+def hide_name(text: str, name: str) -> str:
+    """Replace the patient's name, whole or in part, as it is written in the record."""
+    for part in [name, *name.split()]:
+        text = re.sub(rf"\b{re.escape(part)}\b", "the patient", text, flags=re.IGNORECASE)
+    return text
 
-    def summarize_clinical_notes(self, notes: str) -> str:
-        """Summarize clinical notes using medical context-aware prompting."""
-        prompt = """
-        Please provide a concise medical summary of the following clinical notes. 
-        Focus on key diagnoses, treatments, and important clinical observations.
-        Use professional medical terminology where appropriate.
-        
-        Clinical Notes:
-        {notes}
-        """.format(notes=notes)
 
-        try:
-            response = self.model.generate_content(prompt)
-            return response.text
-        except Exception as e:
-            raise Exception(f"Error summarizing clinical notes: {e}")
+def describe(patient: Patient) -> str:
+    """The record as plain text, without anything that says who the patient is."""
 
-    def generate_justification(self, data: Dict[str, Any]) -> str:
-        """Generate medical justification based on provided clinical data."""
-        prompt = """
-        Based on the following clinical data, generate a detailed medical justification.
-        Include:
-        - Clinical reasoning
-        - Evidence-based support
-        - Relevant medical guidelines
-        - Risk-benefit analysis if applicable
-        
-        Clinical Data:
-        {data}
-        """.format(data=str(data))
+    def listed(items: Optional[List[str]]) -> str:
+        if items is None:
+            return "not recorded"
+        return ", ".join(items) or "none"
 
-        try:
-            response = self.model.generate_content(prompt)
-            return response.text
-        except Exception as e:
-            raise Exception(f"Error generating justification: {e}")
-
-    def translate(self, message: str, target_language: str) -> str:
-        """Translate medical content while preserving medical terminology."""
-        prompt = """
-        Translate the following medical text to {language}.
-        Maintain medical terminology accuracy and professional tone.
-        Preserve any technical terms in their standard medical form.
-        
-        Text to translate:
-        {message}
-        """.format(language=target_language, message=message)
-
-        try:
-            response = self.model.generate_content(prompt)
-            return response.text
-        except Exception as e:
-            raise Exception(f"Error in translation: {e}")
-
-    import logging
-    logger = logging.getLogger("uvicorn.error")
-
-    def chat(self, context: Dict[str, Any], prompt: str, language: str) -> str:
-        """Engage in medical conversation with context awareness and better error visibility."""
-        formatted_context = self._format_medical_context(context)
-
-        try:
-            # ------------------------------------------------------------------
-            # 1)  Log what we’re about to send
-            # ------------------------------------------------------------------
-            logger.info("🩺 Gemini prompt: %s", prompt)
-            logger.debug("Context sent: %s", formatted_context)
-
-            # ------------------------------------------------------------------
-            # 2)  Send context once per session (if any)
-            # ------------------------------------------------------------------
-            if formatted_context:
-                self._chat_session.send_message(
-                    f"Medical Context:\n{formatted_context}\n\n"
-                    "Please consider this context for the conversation."
-                )
-
-            # ------------------------------------------------------------------
-            # 3)  Send user prompt
-            # ------------------------------------------------------------------
-            raw = self._chat_session.send_message(f"User ({language}): {prompt}")
-            logger.debug("Gemini raw response: %r", raw)
-
-            # ------------------------------------------------------------------
-            # 4)  Extract text robustly
-            # ------------------------------------------------------------------
-            if hasattr(raw, "text") and raw.text:
-                return raw.text
-
-            # Gemini 1.5+ sometimes returns candidates
-            if getattr(raw, "candidates", None):
-                try:
-                    return raw.candidates[0].content.parts[0].text
-                except Exception:
-                    pass  # fall through to error below
-
-            raise ValueError("Gemini returned empty or unknown format")
-
-        except Exception as e:
-            # ------------------------------------------------------------------
-            # 5)  Log full traceback and re-raise **real** error
-            # ------------------------------------------------------------------
-            logger.exception("Gemini chat failed")
-            raise  # let FastAPI propagate real message/traceback
-
-    def load_model(self, model_name: str):
-        """Load a different Gemini model."""
-        self._initialize_gemini(model_name)
-
-    def health_check(self) -> bool:
-        """Verify the Gemini endpoint is reachable and functioning."""
-        try:
-            response = self.model.generate_content("System health check.")
-            return response is not None and response.text != ""
-        except Exception:
-            return False
-
-    def get_available_models(self) -> Dict[str, str]:
-        """Get list of available Gemini models with descriptions."""
-        return self.AVAILABLE_MODELS.copy()
-
-    def _format_medical_context(self, context: Dict[str, Any]) -> str:
-        """Format medical context for better Gemini understanding."""
-        formatted_parts = []
-
-        # Format different types of medical context
-        if 'patient_history' in context:
-            formatted_parts.append(f"Patient History:\n{context['patient_history']}")
-
-        # New: include current hospitalizing reason
-        if 'current_hospitalizing_reason' in context:
-            formatted_parts.append(f"Reason for Hospitalization:\n{context['current_hospitalizing_reason']}")
-
-        # New: include clinical status
-        if 'status' in context:
-            formatted_parts.append(f"Clinical Status:\n{context['status']}")
-
-        if 'current_condition' in context:
-            formatted_parts.append(f"Current Condition:\n{context['current_condition']}")
-
-        if 'medications' in context:
-            formatted_parts.append(f"Current Medications:\n{context['medications']}")
-
-        if 'allergies' in context:
-            formatted_parts.append(f"Allergies:\n{context['allergies']}")
-
-        if 'vital_signs' in context:
-            formatted_parts.append(f"Vital Signs:\n{context['vital_signs']}")
-
-        return "\n\n".join(formatted_parts)
+    vitals = [
+        f"- {v.type}: {v.display()}{'' if v.is_within_normal_range() else ' (outside the normal range)'}"
+        for v in patient.get_current_vitals()
+    ]
+    earlier = [
+        f"- {kind}: " + ", ".join(v.display() for v in sorted(patient.vitals, key=lambda v: v.taken_at()) if v.type == kind)
+        for kind in dict.fromkeys(v.type for v in patient.vitals)
+    ]
+    lines = [
+        f"Age: {patient.age}",
+        f"Reason for the stay: {patient.reason}",
+        f"Days in hospital: {patient.days_in_hospital():g}",
+        f"Status: {patient.update_status().replace('_', ' ')}",
+        f"Getting worse: {listed(patient.worsening_vitals())}",
+        f"Conditions: {listed(patient.conditions)}",
+        f"Medications: {listed(patient.medications)}",
+        f"Allergies: {listed(patient.allergies)}",
+        f"Lives: {patient.social_profile.living_situation}",
+        f"Caregiver at home: {'yes' if patient.social_profile.caregiver_available else 'no'}",
+        "Still needed before going home: "
+        + listed([f"{b['what']} ({b['role']})" for b in patient.discharge_blockers()]),
+        "Appointments: " + listed([f"{a['what']} at {a['time'][:16].replace('T', ' ')} UTC" for a in patient.appointments]),
+        "Latest vitals:",
+        *(vitals or ["- none recorded"]),
+        "All readings, oldest first:",
+        *(earlier or ["- none recorded"]),
+    ]
+    return "\n".join(lines)

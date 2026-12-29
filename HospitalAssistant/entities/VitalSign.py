@@ -6,23 +6,31 @@ Key methods
 -----------
 is_within_normal_range()  -> bool
 trend(history)            -> float  # slope per minute
+display()                 -> str
 to_dict()                 -> dict
 """
 
 from __future__ import annotations
 from dataclasses import dataclass, asdict
-from datetime import datetime
-from typing import List, Tuple
+from datetime import datetime, timezone
+from typing import List, Optional, Tuple
 
 # ------------------------------------------------------------
 # Helpers
 # ------------------------------------------------------------
 _NORMAL_RANGES: dict[str, Tuple[float, float]] = {
-    "BP": (80, 120),  # systolic
+    "BP": (90, 120),  # systolic, the upper number
     "HR": (60, 100),
-    "Temp": (35, 39),
+    "Temp": (36, 38),
     "SpO2": (95, 100),
 }
+_NORMAL_DIASTOLIC = (60, 80)  # the lower blood-pressure number
+
+
+def _distance_outside(value: float, bounds: Tuple[float, float]) -> float:
+    low, high = bounds
+    return max(low - value, value - high, 0)
+
 
 
 def _parse_iso(ts: str) -> datetime:
@@ -39,6 +47,7 @@ class VitalSign:
     type: str  # 'BP', 'HR', 'SpO2', ...
     value: float
     unit: str
+    diastolic: Optional[float] = None  # only for BP
 
     # ------------------------------------------------------------------
     # Business logic
@@ -50,11 +59,24 @@ class VitalSign:
         If the vital type is unknown, we conservatively return True so the
         rest of the pipeline doesn’t raise.
         """
+        return self.distance_from_normal() == 0
+
+    def distance_from_normal(self) -> float:
+        """How far the reading is outside its normal range. 0 means normal."""
         bounds = _NORMAL_RANGES.get(self.type)
         if bounds is None:
-            return True
-        low, high = bounds
-        return low <= self.value <= high
+            return 0
+        distance = _distance_outside(self.value, bounds)
+        if self.diastolic is not None:
+            distance = max(distance, _distance_outside(self.diastolic, _NORMAL_DIASTOLIC))
+        return distance
+
+    def display(self) -> str:
+        """The reading the way staff write it, like '130/85 mmHg'."""
+        number = f"{self.value:g}"
+        if self.diastolic is not None:
+            number += f"/{self.diastolic:g}"
+        return f"{number}{'' if self.unit == '%' else ' '}{self.unit}"
 
     def trend(self, history: List["VitalSign"]) -> float:
         """
@@ -78,7 +100,7 @@ class VitalSign:
             return float("nan")
 
         # Sort by timestamp
-        series.sort(key=lambda v: v.timestamp)
+        series.sort(key=lambda v: v.taken_at())
 
         # Compute simple linear regression slope (Ordinary Least Squares)
         # over time in minutes.
@@ -107,18 +129,15 @@ class VitalSign:
         return {
             "name": self.type,
             "value": self.value,
-            "unit": self.unit,  # ← NEW
+            "diastolic": self.diastolic,
+            "unit": self.unit,
             "timestamp": self.timestamp
         }
 
-    @classmethod
-    def from_schema(cls, schema: "VitalSignSchema"):
-        return cls(
-            timestamp=schema.timestamp,
-            type=schema.name,
-            value=schema.value,
-            unit=schema.unit,
-        )
+    def taken_at(self) -> datetime:
+        """When the reading was taken. A time with no zone counts as UTC."""
+        taken = _parse_iso(self.timestamp)
+        return taken if taken.tzinfo else taken.replace(tzinfo=timezone.utc)
 
     # Nice repr for debugging
     def __repr__(self) -> str:  # noqa: D401

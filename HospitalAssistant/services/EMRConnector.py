@@ -1,71 +1,74 @@
 """
 EMRConnector Service
 
-Interfaces with the hospital EMR via FHIR REST APIs.
-Provides:
-  - authenticate()
-  - fetch_patient_data()
-  - push_prediction()
-  - subscribe_to_patient()
-  - fetch_ward_data()
-  - audit_logs()
+Where patient records come from and where changes go.
+
+DemoEMRConnector keeps them in files, starting from invented sample patients.
+To use a real hospital system, write another EMRConnector and return it from
+get_connector(). Nothing else has to change.
 """
+import json
+import os
+import pathlib
+from abc import ABC, abstractmethod
+from datetime import datetime, timezone
+from typing import Any, Dict, Optional
 
-import requests
-from typing import Dict, Any, List
+DATA_DIR = pathlib.Path(__file__).resolve().parent.parent / "data"
+SAMPLE_FILE = DATA_DIR / "sample_hospital.json"
 
 
-class EMRConnector:
-    def __init__(self, base_url: str, api_key: str = ''):
-        self.base_url = base_url.rstrip('/')
-        self.headers = {'Content-Type': 'application/fhir+json'}
-        if api_key:
-            self.headers['Authorization'] = f'Bearer {api_key}'
+class EMRConnector(ABC):
+    @abstractmethod
+    def load(self) -> Dict[str, Any]:
+        """Return the hospital: its wards, and the patients in each."""
 
-    def authenticate(self):
-        """Handle OAuth2 / token refresh."""
-        # TODO
-        pass
+    @abstractmethod
+    def save(self, hospital: Dict[str, Any]) -> None:
+        """Store the hospital after a change."""
 
-    def fetch_patient_data(self, patient_id: str) -> Dict[str, Any]:
-        """Retrieve demographics, observations, and social info."""
-        self.authenticate()
-        p = requests.get(f"{self.base_url}/Patient/{patient_id}", headers=self.headers)
-        o = requests.get(f"{self.base_url}/Observation?patient={patient_id}", headers=self.headers)
-        s = requests.get(f"{self.base_url}/Patient/{patient_id}/social", headers=self.headers)
-        p.raise_for_status();
-        o.raise_for_status();
-        s.raise_for_status()
-        return {
-            'patient': p.json(),
-            'observations': o.json().get('entry', []),
-            'social': s.json()
-        }
 
-    def push_prediction(self, patient_id: str, prediction: Dict[str, Any]) -> None:
-        """Post model output as a FHIR Observation."""
-        resource = {
-            'resourceType': 'Observation',
-            'status': 'final',
-            'code': {'coding': [{'system': 'http://example.org', 'code': prediction['type']}],
-                     'text': prediction['description']},
-            'subject': {'reference': f'Patient/{patient_id}'},
-            'valueString': prediction.get('value', '')
-        }
-        r = requests.post(f"{self.base_url}/Observation", headers=self.headers, json=resource)
-        r.raise_for_status()
+class DemoEMRConnector(EMRConnector):
+    """
+    Reads the sample patients and saves changes in a separate file, so the
+    sample file never changes. Delete the state file to start over.
+    """
 
-    def subscribe_to_patient(self, patient_id: str):
-        """Set up a FHIR Subscription for real-time updates."""
-        # TODO
-        pass
+    def __init__(self, state_file: Optional[pathlib.Path] = None):
+        self.state_file = pathlib.Path(
+            state_file or os.getenv("HOSPITAL_STATE_FILE") or DATA_DIR / "hospital_state.json"
+        )
 
-    def fetch_ward_data(self, ward_id: str) -> Dict[str, Any]:
-        """Retrieve summary data for an entire ward."""
-        # TODO
-        pass
+    def load(self) -> Dict[str, Any]:
+        if self.state_file.exists():
+            return json.loads(self.state_file.read_text(encoding="utf-8"))
+        return _move_to_now(json.loads(SAMPLE_FILE.read_text(encoding="utf-8")))
 
-    def audit_logs(self, since: str) -> List[Dict[str, Any]]:
-        """Fetch EMR audit logs since the given timestamp."""
-        # TODO
-        pass
+    def save(self, hospital: Dict[str, Any]) -> None:
+        # Write a temporary file first, so a crash can't leave half a file
+        self.state_file.parent.mkdir(parents=True, exist_ok=True)
+        temporary = self.state_file.with_suffix(".tmp")
+        temporary.write_text(json.dumps(hospital, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(temporary, self.state_file)
+
+
+def get_connector() -> EMRConnector:
+    return DemoEMRConnector()
+
+
+def _move_to_now(hospital: Dict[str, Any]) -> Dict[str, Any]:
+    """Shift every sample time by the same amount, so the newest reading is from now."""
+    patients = [p for w in hospital["wards"] for p in w["patients"]]
+    newest = max(datetime.fromisoformat(v["timestamp"]) for p in patients for v in p["vitals"])
+    shift = datetime.now(timezone.utc).replace(second=0, microsecond=0) - newest
+
+    def moved(time: str) -> str:
+        return (datetime.fromisoformat(time) + shift).isoformat()
+
+    for patient in patients:
+        patient["admitted_at"] = moved(patient["admitted_at"])
+        for appointment in patient["appointments"]:
+            appointment["time"] = moved(appointment["time"])
+        for reading in patient["vitals"]:
+            reading["timestamp"] = moved(reading["timestamp"])
+    return hospital

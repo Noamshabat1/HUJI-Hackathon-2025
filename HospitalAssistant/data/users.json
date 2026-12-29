@@ -1,0 +1,23 @@
+[
+  {
+    "username": "admin",
+    "name": "Administrator",
+    "title": "System Admin",
+    "function": "admin",
+    "password_hash": "f6a85c650aca902ac13425f8cfeddcf1:831c5e1ea2e0db7aad0cbe957f11d2c40d2f5b183bdb498644106cc14321ed69fe87f6896ce955973eac55f022894e339eb138b48b5bfe2c09bde25aa38c92cd"
+  },
+  {
+    "username": "doctor1",
+    "name": "Dr. Michael Rosenberg",
+    "title": "Cardiologist",
+    "function": "doctor",
+    "password_hash": "b362eba92bd71b62ca23baa6a9b691d2:148c8e25b7e6881578a534bd704fb948ba6bfe134307a3b2528449943bbc1ea7d3fd4b0001a2a825ac6040c8bd03eaf3e648eb793dce0091c6553efce9045d05"
+  },
+  {
+    "username": "nurse_john",
+    "name": "John Doe",
+    "title": "Registered Nurse",
+    "function": "nurse",
+    "password_hash": "73dc4f8c7ec0cea074a86b260f2c8782:480f4cf46fde4030ade30d52af6df361d3eaf9ca7f655ed6d777fd26970051824627a03044f8f77b28a2bef01af48da14d26dd1b1d03a230fc7a158342a90fb2"
+  }
+]

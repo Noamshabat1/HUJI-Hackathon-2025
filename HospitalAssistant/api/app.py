@@ -1,169 +1,176 @@
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
-from fastapi.middleware.cors import CORSMiddleware
+import pathlib
 from typing import List
-from core.database import (
-    load_hospital,
-    save_hospital,
-    add_patient_to_ward,
-    discharge_patient,
-    update_patient_vitals,
-)
+
+from dotenv import load_dotenv
+
+# Settings come from .env next to requirements.txt. Read it before anything uses it
+load_dotenv(pathlib.Path(__file__).resolve().parent.parent / ".env")
+
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
+from core.database import Conflict, HospitalDatabase, NotFound
 from core.schemas import (
+    VITAL_UNITS,
+    AssistantInfo,
+    ChatRequest,
+    ChatResponse,
     HospitalSnapshot,
-    WardSnapshot,
-    PatientDetail,
+    LoginRequest,
+    LoginResponse,
+    NotificationSchema,
     PatientCreate,
-    VitalSignSchema, ChatResponse, ChatRequest, PromptOnly,
+    PatientDetail,
+    VitalSignCreate,
+    WardSnapshot,
 )
+from entities.Patient import Patient
 from entities.SocialProfile import SocialProfile
 from entities.VitalSign import VitalSign
-from services.LLMService import LLMService  # Adjust path as needed
+from services.AuthService import AuthService
+from services.EMRConnector import get_connector
+from services.LLMService import LLMService
+from services.ai_providers import AIError
 
-llm_service = LLMService()  # You can pass a model_name if needed
+database = HospitalDatabase(get_connector())
+auth = AuthService()
+llm_service = LLMService()
+
 app = FastAPI(title="MedAssist AI Backend")
-
-# Enable CORS for frontend integration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# singleton in-memory hospital object for the demo
-hospital = load_hospital()
+
+# ---------- Errors ----------
+@app.exception_handler(NotFound)
+def _not_found(_: Request, error: NotFound):
+    return JSONResponse({"detail": str(error)}, status_code=404)
 
 
-# ---------- Hospital-level ----------
-@app.get("/hospital", response_model=HospitalSnapshot)
+@app.exception_handler(Conflict)
+def _conflict(_: Request, error: Conflict):
+    return JSONResponse({"detail": str(error)}, status_code=409)
+
+
+@app.exception_handler(AIError)
+def _ai_error(_: Request, error: AIError):
+    return JSONResponse({"detail": str(error)}, status_code=503)
+
+
+# ---------- Signing in ----------
+bearer = HTTPBearer(auto_error=False)
+
+
+def session_token(credentials: HTTPAuthorizationCredentials = Depends(bearer)) -> str:
+    if not credentials or not auth.get_user(credentials.credentials):
+        raise HTTPException(401, "Please log in")
+    return credentials.credentials
+
+
+def current_user(token: str = Depends(session_token)) -> dict:
+    return auth.get_user(token)
+
+
+@app.post("/login", response_model=LoginResponse)
+def login(details: LoginRequest):
+    token = auth.login(details.username, details.password)
+    if not token:
+        raise HTTPException(401, "Invalid username or password")
+    return {"token": token, "user": auth.get_user(token)}
+
+
+@app.post("/logout", status_code=204)
+def logout(token: str = Depends(session_token)):
+    auth.logout(token)
+
+
+# Everything below needs a signed-in user
+router = APIRouter(dependencies=[Depends(current_user)])
+
+
+# ---------- Hospital and wards ----------
+@router.get("/hospital", response_model=HospitalSnapshot)
 def get_hospital():
-    return hospital.to_dict()
+    return database.hospital.to_dict()
 
 
-# ---------- Ward-level ----------
-@app.get("/wards/{ward_id}", response_model=WardSnapshot)
+@router.get("/wards/{ward_id}", response_model=WardSnapshot)
 def ward_status(ward_id: str):
-    ward = hospital.get_ward(ward_id)
-    if not ward:
-        raise HTTPException(404)
-    return ward.to_dict()
+    return database.ward(ward_id).to_dict()
 
 
-@app.post("/wards/{ward_id}/patients/{pid}/predict_discharge")
-def predict_discharge(ward_id: str, pid: str):
-    ward = hospital.get_ward(ward_id)
-    if not ward or pid not in ward.patients:
-        raise HTTPException(404)
-    patient = ward.patients[pid]
-    # simple rule-based readiness
-    ready = patient.compute_risk_score() < 0.3
-    return {"ready": ready, "confidence": round(1 - patient.compute_risk_score(), 2)}
-
-
-# ---------- Patient-level ----------
-@app.get("/patients/{pid}", response_model=PatientDetail)
+# ---------- Patients ----------
+@router.get("/patients/{pid}", response_model=PatientDetail)
 def get_patient(pid: str):
-    patient = hospital.find_patient(pid)
-    if not patient:
-        raise HTTPException(404)
+    return database.patient(pid).to_dict()
+
+
+@router.post("/patients", status_code=201, response_model=PatientDetail)
+def add_patient(data: PatientCreate):
+    details = data.model_dump(exclude={"vitals", "social_profile"})
+    patient = Patient(**details, social_profile=SocialProfile(**data.social_profile.model_dump()))
+    patient.add_vitals(_readings(data.vitals))
+    database.admit(patient)
     return patient.to_dict()
 
 
-@app.post("/patients", status_code=201)
-def add_patient(patient_data: PatientCreate):
-    from entities.Patient import Patient
-    patient = Patient(
-        patient_id=patient_data.patient_id,
-        name=patient_data.name,
-        age=patient_data.age,
-        ward_id=patient_data.ward_id,
-        preferred_language=patient_data.preferred_language,
-        room=patient_data.room,  # ✅ Add this
-        reason=patient_data.reason,  # ✅ Add this
-        social_profile=SocialProfile(**patient_data.social_profile.dict()),
-        assigned_staff=patient_data.assigned_staff  # ✅ Add this
-    )
-    patient.vitals = [
-        VitalSign(
-            timestamp=v.timestamp,
-            type=v.name,
-            value=v.value,
-            unit=v.unit
-        )
-        for v in patient_data.vitals
-    ]
-    success = add_patient_to_ward(hospital, patient_data.ward_id, patient)
-    if not success:
-        raise HTTPException(400, detail="Ward is full or not found")
-    save_hospital(hospital)
-    return {"status": "added"}
+@router.post("/patients/{pid}/vitals", response_model=PatientDetail)
+def add_vitals(pid: str, vitals: List[VitalSignCreate]):
+    return database.add_vitals(pid, _readings(vitals)).to_dict()
 
 
-# ---------- Patient vitals ----------
-@app.put("/patients/{pid}/vitals")
-def update_vitals(pid: str, vitals: List[VitalSignSchema]):
-    vs = [VitalSign.from_schema(v) for v in vitals]
-    update_patient_vitals(hospital, pid, vs)
-    save_hospital(hospital)  # persist immediately
-    return {"status": "updated"}
+@router.post("/patients/{pid}/items/{item_id}/done", response_model=PatientDetail)
+def finish_item(pid: str, item_id: str):
+    return database.finish_item(pid, item_id).to_dict()
 
 
-@app.delete("/patients/{pid}")
-def remove_patient(pid: str):
-    if not discharge_patient(hospital, pid):
-        raise HTTPException(404)
+@router.delete("/patients/{pid}")
+def discharge(pid: str):
+    database.discharge(pid)
     return {"status": "discharged"}
 
 
-# ---------- Extremely simple raw prompt endpoint ----------
-@app.post("/chat_plain", response_model=ChatResponse)
-async def chat_plain(request: Request):
-    data = await request.json()  # parse JSON
-    prompt = data.get("message", "").strip()
-    if not prompt:
-        raise HTTPException(400, "Empty prompt")
-
-    fake_context = {
-        "patient_history": "John Doe, 55 y, HTN & T2DM",
-        "current_condition": "Post-surgery, mild fever",
-        "vital_signs": "BP 135/85, HR 85, Temp 37.8 °C, SpO₂ 96 %"
-    }
-
-    reply = llm_service.chat(fake_context, prompt=prompt, language="hebrew")
-    return ChatResponse(reply=reply)
+def _readings(vitals: List[VitalSignCreate]) -> List[VitalSign]:
+    return [
+        VitalSign(
+            timestamp=v.timestamp.isoformat(),
+            type=v.name,
+            value=v.value,
+            diastolic=v.diastolic,
+            unit=VITAL_UNITS[v.name],
+        )
+        for v in vitals
+    ]
 
 
-@app.post("/chat_simple", response_model=ChatResponse)
-async def chat_simple(payload: PromptOnly):
-    try:
-        gemini_reply = llm_service.chat({}, prompt=payload.message, language="hebrew")
-        return ChatResponse(reply=gemini_reply)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+# ---------- Notifications ----------
+@router.get("/notifications", response_model=List[NotificationSchema])
+def notifications(user: dict = Depends(current_user)):
+    return database.notifications_for(user["username"])
 
 
-# ---------- Full chat endpoint used by the frontend ----------
-@app.post("/chat", response_model=ChatResponse)
-async def handle_chat(req: ChatRequest):
-    patient = hospital.find_patient(req.patientId)  # ← use patientId
-    if not patient:
-        raise HTTPException(404, "Patient not found")
-
-    status = patient.update_status()
-    context = {
-        "patient_history": f"{patient.name}, age {patient.age}",
-        "current_hospitalizing_reason": f"{patient.reason}",
-        "status": status,
-        "vital_signs": str(patient.vitals),
-    }
-
-    reply = llm_service.chat(context, prompt=req.message, language="english")
-    return ChatResponse(reply=reply)
+@router.post("/notifications/read", status_code=204)
+def read_notifications(user: dict = Depends(current_user)):
+    database.mark_notifications_read(user["username"])
 
 
-# ---------- Persist on shutdown ----------
-@app.on_event("shutdown")
-def _persist():
-    save_hospital(hospital)
+# ---------- Assistant ----------
+@router.get("/assistant", response_model=AssistantInfo)
+def assistant():
+    return llm_service.info()
+
+
+@router.post("/chat", response_model=ChatResponse)
+def chat(req: ChatRequest):
+    history = [turn.model_dump() for turn in req.history]
+    patient = database.patient(req.patientId)
+    return ChatResponse(reply=llm_service.chat(patient, req.message, req.language, history))
+
+
+app.include_router(router)

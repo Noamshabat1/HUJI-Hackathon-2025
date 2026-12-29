@@ -1,63 +1,145 @@
-from pydantic import BaseModel
-from typing import List, Optional
-from datetime import datetime
+from datetime import datetime, timezone
+from typing import List, Literal, Optional
+
+from pydantic import BaseModel, Field, model_validator
+
+# The highest value the app accepts for each reading, to catch typing mistakes
+VITAL_LIMITS = {"BP": 300, "HR": 300, "SpO2": 100, "Temp": 45}
+VITAL_UNITS = {"BP": "mmHg", "HR": "bpm", "SpO2": "%", "Temp": "°C"}
 
 
 class VitalSignSchema(BaseModel):
     name: str  # maps to VitalSign.type
     value: float
-    unit: str  # you were missing this
+    diastolic: Optional[float] = None
+    unit: str
     timestamp: str
 
 
-class SocialProfileCreate(BaseModel):
+class VitalSignCreate(BaseModel):
+    name: Literal["BP", "HR", "SpO2", "Temp"]
+    value: float = Field(gt=0)
+    diastolic: Optional[float] = Field(default=None, gt=0)  # the lower blood-pressure number
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+    @model_validator(mode="after")
+    def value_is_possible(self):
+        if self.value > VITAL_LIMITS[self.name]:
+            raise ValueError(f"{self.name} can't be higher than {VITAL_LIMITS[self.name]}")
+        if self.name == "BP" and self.diastolic is None:
+            raise ValueError("Blood pressure needs both numbers")
+        if self.name != "BP" and self.diastolic is not None:
+            raise ValueError("Only blood pressure has a second number")
+        if self.diastolic is not None and self.diastolic >= self.value:
+            raise ValueError("The first blood-pressure number has to be the higher one")
+        return self
+
+
+class SocialProfileSchema(BaseModel):
     living_situation: str  # 'alone', 'family', 'institution'
     caregiver_available: bool
     home_address: str
-    profile_id: Optional[str] = None
-
-
-class SocialProfileSchema(SocialProfileCreate):
     support_contacts: List[str] = []
 
 
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
+class UserSchema(BaseModel):
+    username: str
+    name: str
+    title: str
+    function: str
+
+
+class LoginResponse(BaseModel):
+    token: str
+    user: UserSchema
+
+
+class ChatTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    text: str
+
+
 class ChatRequest(BaseModel):
-    userId: str
-    userName: str
     patientId: str
-    patientName: str
-    message: str
-    timestamp: datetime
-
-
-class PromptOnly(BaseModel):
-    message: str  # Accepts JSON like: { "message": "Ask about meds" }
+    message: str = Field(min_length=1, max_length=4000)
+    language: Literal["english", "hebrew"] = "english"
+    history: List[ChatTurn] = Field(default=[], max_length=40)
 
 
 class ChatResponse(BaseModel):
     reply: str
 
 
-class PatientCreate(BaseModel):
+class AssistantInfo(BaseModel):
+    provider: Literal["gemini", "ollama", "record"]
+    model: Optional[str] = None
+
+
+class PendingItem(BaseModel):
+    item_id: str
+    what: str
+    role: str
+
+
+class Appointment(BaseModel):
+    what: str
+    time: datetime
+
+
+class Blocker(BaseModel):
+    kind: Literal["item", "vital", "social"]
+    what: str
+    role: str
+    item_id: Optional[str] = None  # only for kind "item"
+
+
+class NotificationSchema(BaseModel):
+    notification_id: str
     patient_id: str
-    name: str
-    age: int
+    patient_name: str
+    room: str
+    role: str
+    message: str
+    time: datetime
+    read: bool
+
+
+class PatientBase(BaseModel):
+    patient_id: str = Field(min_length=1)
+    name: str = Field(min_length=1)
+    age: int = Field(ge=0, le=130)
     ward_id: str
     preferred_language: str
-    social_profile: SocialProfileCreate
-    vitals: List[VitalSignSchema] = []
-    room: str  # ✅ Add this
-    reason: str  # ✅ Add this
-    assigned_staff: List[str]  # ✅ Add this
-
-
-class PatientDetail(PatientCreate):
-    status: str
-    risk_score: Optional[float] = None
-    social_profile: SocialProfileSchema
     room: str
     reason: str
     assigned_staff: List[str]
+    social_profile: SocialProfileSchema
+    # None means "not recorded"
+    conditions: Optional[List[str]] = None
+    medications: Optional[List[str]] = None
+    allergies: Optional[List[str]] = None
+
+
+class PatientCreate(PatientBase):
+    vitals: List[VitalSignCreate] = []
+
+
+class PatientDetail(PatientBase):
+    vitals: List[VitalSignSchema]
+    pending_items: List[PendingItem]
+    appointments: List[Appointment]
+    blockers: List[Blocker]
+    abnormal_vitals: List[str]
+    worsening_vitals: List[str]
+    admitted_at: datetime
+    days_in_hospital: float
+    status: Literal["urgent", "pending", "ready_for_discharge"]
+    risk_score: float
 
 
 class WardSnapshot(BaseModel):
@@ -68,7 +150,7 @@ class WardSnapshot(BaseModel):
     load_factor: float
     is_overloaded: bool
     average_risk: float
-    patients: List[PatientDetail]  # instead of just List[str]
+    patients: List[PatientDetail]
 
 
 class HospitalSnapshot(BaseModel):
@@ -79,5 +161,6 @@ class HospitalSnapshot(BaseModel):
     total_free_beds: int
     utilisation: float
     average_patient_risk: float
+    average_days_in_hospital: float
     bottlenecks: List[WardSnapshot]
     wards: List[WardSnapshot]

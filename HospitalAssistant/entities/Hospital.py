@@ -15,6 +15,7 @@ class Hospital:
     hospital_id: str
     name: str
     wards: Dict[str, Ward] = field(default_factory=dict)  # keyed by ward_id
+    notifications: List[dict] = field(default_factory=list)  # newest first
 
     # ------------------------------------------------------------------ #
     # CRUD on wards                                                      #
@@ -69,16 +70,17 @@ class Hospital:
     # ------------------------------------------------------------------ #
     # Reports / serialization                                            #
     # ------------------------------------------------------------------ #
-    def generate_system_report(self) -> Dict[str, Any]:
+    def average_days_in_hospital(self) -> float:
+        stays = [p.days_in_hospital() for w in self.wards.values() for p in w.list_patients()]
+        return sum(stays) / len(stays) if stays else 0.0
+
+    def to_record(self) -> dict:
+        """What is stored, without the numbers worked out from it."""
         return {
             "hospital_id": self.hospital_id,
             "name": self.name,
-            "total_capacity": self.total_capacity(),
-            "total_occupied": self.total_occupancy(),
-            "total_free_beds": self.total_capacity() - self.total_occupancy(),
-            "utilisation": round(self.bed_utilisation(), 2),
-            "average_patient_risk": round(self.average_patient_risk(), 2),
-            "bottlenecks": self.get_bottlenecks(),
+            "wards": [w.to_record() for w in self.wards.values()],
+            "notifications": self.notifications,
         }
 
     def to_dict(self) -> dict:
@@ -91,20 +93,10 @@ class Hospital:
             "total_free_beds": self.total_capacity() - self.total_occupancy(),
             "utilisation": round(self.bed_utilisation(), 2),
             "average_patient_risk": round(self.average_patient_risk(), 2),
+            "average_days_in_hospital": round(self.average_days_in_hospital(), 1),
             "bottlenecks": self.get_bottlenecks(),
             "wards": wards_data,
         }
-
-    # ------------------------------------------------------------------ #
-    # Future stub                                                        #
-    # ------------------------------------------------------------------ #
-    def optimize_resource_allocation(self) -> None:
-        """
-        Placeholder for advanced analytics:
-        e.g. suggest moving two nurses from Ward B to Ward A.
-        """
-        # TODO: implement algorithm / LLM call
-        pass
 
     # nic(er) repr
     def __repr__(self) -> str:  # noqa: D401
