@@ -47,6 +47,7 @@ class GeminiProvider:
                         {"role": roles[turn["role"]], "parts": [{"text": turn["text"]}]}
                         for turn in conversation
                     ],
+                    "generationConfig": {"temperature": 0},
                 },
                 timeout=(10, 60),
             )
@@ -74,7 +75,7 @@ class OllamaProvider:
     name = "ollama"
 
     def __init__(self):
-        self.model = os.getenv("OLLAMA_MODEL") or "llama3.2"
+        self.model = os.getenv("OLLAMA_MODEL") or "gemma3:4b"
         self._url = (os.getenv("OLLAMA_URL") or "http://localhost:11434").rstrip("/")
 
     def answer(self, instructions: str, conversation: Conversation) -> str:
@@ -83,7 +84,13 @@ class OllamaProvider:
         try:
             response = requests.post(
                 f"{self._url}/api/chat",
-                json={"model": self.model, "messages": messages, "stream": False},
+                json={
+                    "model": self.model,
+                    "messages": messages,
+                    "stream": False,
+                    # Facts from a record, so no creativity, and room for a long conversation
+                    "options": {"temperature": 0, "num_ctx": 8192},
+                },
                 timeout=(5, 300),
             )
         except requests.Timeout as error:

@@ -62,6 +62,22 @@ def test_the_ai_gets_the_record_without_the_name(client, fake_ai, monkeypatch, r
     assert ("gemini-3.8-flash" in path) if name == "gemini" else (path == "/api/chat")
 
 
+def test_the_real_facts_stand_under_the_ai_answer(client, fake_ai, monkeypatch, ollama):
+    monkeypatch.setattr(backend, "llm_service", LLMService(ollama))
+    fake_ai.answer = {"message": {"role": "assistant", "content": "The pulse is 60."}}
+    reply = client.post("/chat", json={"patientId": "P-100", "message": "מה הדופק?", "language": "hebrew"}).json()["reply"]
+    assert reply.startswith("The pulse is 60.\n\n---\n\n*מתוך התיק*")
+    assert "HR: 108 bpm" in reply
+
+
+def test_facts_shown_to_staff_are_not_sent_back_to_the_ai(client, fake_ai, monkeypatch, ollama):
+    monkeypatch.setattr(backend, "llm_service", LLMService(ollama))
+    first = client.post("/chat", json={"patientId": "P-100", "message": "Which doctor?"}).json()["reply"]
+    assert "Sarah Cohen" in first
+    client.post("/chat", json={"patientId": "P-100", "message": "Thanks", "history": [{"role": "assistant", "text": first}]})
+    assert "Sarah Cohen" not in str(fake_ai.asked[1][1])
+
+
 def test_one_patient_never_reaches_the_answer_about_another(client, fake_ai, monkeypatch, ollama):
     monkeypatch.setattr(backend, "llm_service", LLMService(ollama))
     client.post("/chat", json={"patientId": "P-100", "message": "Summary"})
@@ -79,7 +95,7 @@ def test_problems_with_the_ai_are_explained(client, fake_ai, monkeypatch, ollama
         return response.json()["detail"]
 
     fake_ai.code, fake_ai.answer = 404, {"error": "model not found"}
-    assert "ollama pull llama3.2" in ask(ollama)
+    assert "ollama pull gemma3:4b" in ask(ollama)
     fake_ai.code, fake_ai.answer = 400, {"error": {"code": 400, "message": "API key not valid.", "status": "INVALID_ARGUMENT"}}
     assert ask(gemini) == "Gemini said: API key not valid."
     monkeypatch.setenv("OLLAMA_URL", "http://127.0.0.1:1")

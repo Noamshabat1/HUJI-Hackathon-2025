@@ -16,7 +16,7 @@ TEXT: Dict[str, Dict[str, str]] = {
         "abnormal": "outside the normal range", "worse": "getting worse",
         "conditions": "Conditions", "medications": "Medications", "allergies": "Allergies",
         "blockers": "Still needed before going home", "staff": "Staff",
-        "contacts": "Contacts", "none": "none", "missing": "not recorded",
+        "contacts": "Contacts", "source": "From the record", "none": "none", "missing": "not recorded",
     },
     "hebrew": {
         "patient": "מטופל/ת", "age": "גיל {age}", "reason": "סיבת האשפוז",
@@ -25,7 +25,7 @@ TEXT: Dict[str, Dict[str, str]] = {
         "abnormal": "מחוץ לטווח התקין", "worse": "במגמת החמרה",
         "conditions": "מצבים רפואיים", "medications": "תרופות", "allergies": "אלרגיות",
         "blockers": "מה חסר לפני שחרור", "staff": "צוות מטפל",
-        "contacts": "אנשי קשר", "none": "אין", "missing": "לא תועד",
+        "contacts": "אנשי קשר", "source": "מתוך התיק", "none": "אין", "missing": "לא תועד",
     },
 }
 
@@ -74,11 +74,22 @@ SECTIONS: List[Tuple[Tuple[str, ...], Section]] = [
 ]
 
 
+def _sections_asked_for(question: str) -> List[Section]:
+    """Empty for a "summary" question and for one that matches nothing."""
+    asked = question.lower()
+    if any(word in asked for word in ("summary", "everything", "סיכום", "הכל")):
+        return []
+    return [write for words, write in SECTIONS if any(word in asked for word in words)]
+
+
 def answer_from_record(patient: Patient, question: str, language: str) -> str:
     text = TEXT[language]
-    asked = question.lower()
-    wanted = [write for words, write in SECTIONS if any(word in asked for word in words)]
-    # "Summary" questions, and ones that match nothing, get everything
-    if not wanted or any(word in asked for word in ("summary", "everything", "סיכום", "הכל")):
-        wanted = [_about, *(write for _, write in SECTIONS)]
-    return "\n\n".join(write(patient, text) for write in wanted)
+    everything = [_about, *(write for _, write in SECTIONS)]
+    return "\n\n".join(write(patient, text) for write in _sections_asked_for(question) or everything)
+
+
+def facts_behind(patient: Patient, question: str, language: str) -> str:
+    """The record's own lines on what was asked, to show under an AI's answer."""
+    text = TEXT[language]
+    facts = [write(patient, text) for write in _sections_asked_for(question)]
+    return "\n\n".join([f"*{text['source']}*", *facts]) if facts else ""

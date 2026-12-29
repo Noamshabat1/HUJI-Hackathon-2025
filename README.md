@@ -25,6 +25,8 @@ Built in 24 hours at HUJI Hackathon 2025, with a Python FastAPI backend, a React
 | Discharge center | Hospital stats |
 | --- | --- |
 | ![Discharge center](docs/images/discharge_center.jpg) | ![Hospital stats](docs/images/hospital_stats.jpg) |
+| **Staff overview** | **Home** |
+| ![Staff overview](docs/images/staff_overview.jpg) | ![Home](docs/images/landing.jpg) |
 
 ---
 
@@ -56,8 +58,10 @@ Without any setup, the assistant answers straight from the patient's record. To 
 
 | AI | What to set | Where the data goes |
 | -- | ----------- | ------------------- |
-| **Ollama**, free | `AI_PROVIDER=ollama`, after installing [Ollama](https://ollama.com) and running `ollama pull llama3.2` | Stays on your computer |
+| **Ollama**, free | `AI_PROVIDER=ollama`, after installing [Ollama](https://ollama.com) and running `ollama pull gemma3:4b` | Stays on your computer |
 | **Gemini** | `GEMINI_API_KEY=` and your [key from Google AI Studio](https://aistudio.google.com/apikey) | To Google |
+
+An AI can get a fact wrong, so when a question is about something in the record, the record's own lines show under the answer.
 
 The patient's name, address, contacts and staff names are left out of what the AI gets. The rest of the record is sent, so use Gemini with made-up patients only.
 
