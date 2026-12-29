@@ -1,342 +1,67 @@
-import React, {useEffect, useState, useRef} from 'react';
-import ReactMarkdown from 'react-markdown';
-import './PatientsStatusPage.css'; // <-- Assurez-vous que cette ligne est bien présente et pointe vers le bon fichier CSS
-import {sendChatMessagePost, fetchPatients, fetchPatientById} from '../api/patientApi';
-import VisualCharts from './VitalsCharts';
-// Helper to map status to a sort order and color class
-const statusMap = {
+import React, {useCallback, useEffect, useState} from 'react';
+import {useSearchParams} from 'react-router-dom';
+import './PatientsStatusPage.css';
+import {fetchAssistant, parseStaff} from '../api/patientApi';
+import useHospital from '../hooks/useHospital';
+import PatientChat from './PatientChat';
+import PatientMedicalSummary from './PatientMedicalSummary';
+import VitalsCharts from './VitalsCharts';
+import VitalsForm from './VitalsForm';
+
+// The order of the list, and the color of each row
+const STATUS = {
     urgent: {order: 1, className: 'status-urgent'},
-    ready_to_discharge: {order: 2, className: 'status-ready'},
+    ready_for_discharge: {order: 2, className: 'status-ready'},
     pending: {order: 3, className: 'status-pending'},
 };
 
-// Composant PatientMedicalSummary refactorisé
-function PatientMedicalSummary({patientInfo, isLoading, error}) {
-    if (isLoading) {
-        return <div className="medical-summary-info">Loading patient overview...</div>;
-    }
+const ASSISTANT_NOTES = {
+    record: () => 'No AI is set up, so answers come straight from the patient\'s record.',
+    ollama: model => `Answers by ${model}, running on this computer. Check important details in the record.`,
+    gemini: model => `Answers by ${model} from Google. Check important details in the record.`,
+};
 
-    if (error) {
-        return <div className="medical-summary-error">Error loading patient overview: {error}</div>;
-    }
+const PANELS = [
+    {id: 'record', title: 'Medical Record', icon: 'medical_record_icone.jpg'},
+    {id: 'vitals', title: 'Vitals', icon: 'vitals_icone.jpg'},
+];
 
-    if (!patientInfo) {
-        return <div className="medical-summary-info">No patient overview available.</div>;
-    }
+const headingStyle = {backgroundColor: '#f0f0f0', color: '#003b5e'};
 
-    const {
-        age = 'N/A',
-        preferred_language: preferredLanguage = 'N/A',
-        risk_score: riskScore = 'N/A',
-        social_profile: socialProfile = {},
-        allergies = [],
-        medications = [],
-        conditions = []
-    } = patientInfo;
+function PatientsStatusPage({language}) {
+    const {patients, hospital, error, reload} = useHospital();
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [openPanel, setOpenPanel] = useState(null);
+    const [chats, setChats] = useState({}); // patient id -> messages
+    const [assistantNote, setAssistantNote] = useState('');
 
-    const {
-        living_situation: livingSituation = 'N/A',
-        caregiver_available: caregiverAvailable,
-        home_address: homeAddress = 'N/A',
-        support_contacts: supportContacts = []
-    } = socialProfile;
-
-    return (
-        <div className="medical-summary-container">
-            <h3>Patient Overview</h3>
-
-            <div className="summary-section">
-                <div className="summary-line">
-                    <span className="summary-label">Age: </span>
-                    <span className="summary-value">{age}</span>
-                </div>
-                <div className="summary-line">
-                    <span className="summary-label">Preferred Language: </span>
-                    <span className="summary-value">{preferredLanguage}</span>
-                </div>
-                <div className="summary-line">
-                    <span className="summary-label">Risk Score: </span>
-                    <span
-                        className="summary-value">{typeof riskScore === 'number' ? riskScore.toFixed(2) : riskScore}</span>
-                </div>
-            </div>
-
-            <h4>Social Profile:</h4>
-            <div className="summary-section">
-                <div className="summary-line">
-                    <span className="summary-label">Living Situation: </span>
-                    <span className="summary-value">{livingSituation}</span>
-                </div>
-                <div className="summary-line">
-                    <span className="summary-label">Caregiver Available: </span>
-                    <span
-                        className="summary-value">{caregiverAvailable === true ? 'Yes' : caregiverAvailable === false ? 'No' : 'N/A'}</span>
-                </div>
-                <div className="summary-line">
-                    <span className="summary-label">Home Address: </span>
-                    <span className="summary-value">{homeAddress}</span>
-                </div>
-                {supportContacts.length > 0 ? (
-                    <>
-                        <div className="summary-line">
-                            <span className="summary-label">Support Contacts: </span>
-                        </div>
-                        <ul className="summary-list">
-                            {supportContacts.map((contact, index) => (
-                                <li key={index}
-                                    className="summary-list-item">{contact.name} ({contact.relationship}): {contact.phone}</li>
-                            ))}
-                        </ul>
-                    </>
-                ) : (
-                    <div className="summary-line">
-                        <span className="summary-label">Support Contacts: </span>
-                        <span className="summary-value">No contacts listed.</span>
-                    </div>
-                )}
-            </div>
-
-            {/* Placeholder sections for medical data */}
-            <h4>Allergies:</h4>
-            <div className="summary-section">
-                {allergies.length > 0 ? (
-                    <ul className="summary-list">
-                        {allergies.map((allergy, index) => (
-                            <li key={index} className="summary-list-item">{allergy}</li>
-                        ))}
-                    </ul>
-                ) : (
-                    <div className="summary-line">
-                        <span className="summary-value">No known allergies.</span>
-                    </div>
-                )}
-            </div>
-
-            <h4>Current Medications:</h4>
-            <div className="summary-section">
-                {medications.length > 0 ? (
-                    <ul className="summary-list">
-                        {medications.map((med, index) => (
-                            <li key={index} className="summary-list-item">{med}</li>
-                        ))}
-                    </ul>
-                ) : (
-                    <div className="summary-line">
-                        <span className="summary-value">No current medications.</span>
-                    </div>
-                )}
-            </div>
-
-            <h4>Medical Conditions:</h4>
-            <div className="summary-section">
-                {conditions.length > 0 ? (
-                    <ul className="summary-list">
-                        {conditions.map((condition, index) => (
-                            <li key={index} className="summary-list-item">{condition}</li>
-                        ))}
-                    </ul>
-                ) : (
-                    <div className="summary-line">
-                        <span className="summary-value">No medical conditions listed.</span>
-                    </div>
-                )}
-            </div>
-        </div>
-    );
-}
-
-// Le reste du composant PatientsStatusPage
-function PatientsStatusPage({currentUser}) {
-    const [patients, setPatients] = useState([]);
-    const [selectedPatient, setSelectedPatient] = useState(null);
-    const [chatMessages, setChatMessages] = useState([]);
-    const [currentMessage, setCurrentMessage] = useState('');
-    const [isSending, setIsSending] = useState(false);
-    const chatMessagesEndRef = useRef(null);
-    const [isLoadingPatients, setIsLoadingPatients] = useState(true);
-    const [errorLoadingPatients, setErrorLoadingPatients] = useState(null); // <-- CORRECTION ICI
-    const [showVitals, setShowVitals] = useState(false);
-    const [selectedPatientVitals, setSelectedPatientVitals] = useState(null);
-
-    const [showMedicalRecordSummary, setShowMedicalRecordSummary] = useState(false);
-    const [patientMedicalData, setPatientMedicalData] = useState(null);
-    const [isLoadingMedicalData, setIsLoadingMedicalData] = useState(false);
-    const [errorMedicalData, setErrorMedicalData] = useState(null);
-
-    useEffect(() => {
-        const getMedicalData = async () => {
-            if (showMedicalRecordSummary && selectedPatient) {
-                setIsLoadingMedicalData(true);
-                setErrorMedicalData(null);
-                setPatientMedicalData(null);
-                try {
-                    const data = await fetchPatientById(selectedPatient.id);
-                    setPatientMedicalData(data);
-                } catch (error) {
-                    setErrorMedicalData(error.message || "Failed to load medical record.");
-                } finally {
-                    setIsLoadingMedicalData(false);
-                }
-            } else if (!showMedicalRecordSummary) {
-                setPatientMedicalData(null);
-                setErrorMedicalData(null);
-                setIsLoadingMedicalData(false);
-            }
-        };
-
-        getMedicalData();
-    }, [showMedicalRecordSummary, selectedPatient]);
-
-    const handleActionButtonClick = (buttonName) => {
-        if (buttonName === 'Medical Record') {
-            if (!selectedPatient) {
-                alert("Please select a patient first to view their medical record.");
-                return;
-            }
-            setShowMedicalRecordSummary(prev => !prev);
-            setShowVitals(false);
-        } else if (buttonName === 'Vitals') {
-            if (!selectedPatient) {
-                alert("Please select a patient first to view their vitals.");
-                return;
-            }
-            setShowVitals(prevShowVitals => {
-                const newShowVitals = !prevShowVitals;
-                if (newShowVitals) {
-                    setSelectedPatientVitals({
-                        BP: {value: '120/80', unit: 'mmHg', trend: 'stable'},
-                        HR: {value: '75', unit: 'bpm', trend: 'up'},
-                        SpO2: {value: '98', unit: '%', trend: 'stable'},
-                    });
-                } else {
-                    setSelectedPatientVitals(null);
-                }
-                setShowMedicalRecordSummary(false);
-                return newShowVitals;
-            });
-        } else {
-            alert(`${buttonName} feature doesn't work yet`);
-        }
-    };
-
-    const scrollToBottom = () => {
-        chatMessagesEndRef.current?.scrollIntoView({behavior: "smooth"});
-    };
-
-    useEffect(scrollToBottom, [chatMessages]);
+    const selected = patients.find(p => p.patient_id === searchParams.get('patient'));
 
     useEffect(() => {
         document.title = "MedAssist AI - Patients Status";
-
-        const loadPatients = async () => {
-            try {
-                setErrorLoadingPatients(null);
-                setIsLoadingPatients(true);
-                const fetchedPatients = await fetchPatients();
-                const sortedFetchedPatients = fetchedPatients.sort((a, b) => {
-                    const orderA = statusMap[a.status] ? statusMap[a.status].order : 99;
-                    const orderB = statusMap[b.status] ? statusMap[b.status].order : 99;
-                    return orderA - orderB;
-                });
-                setPatients(sortedFetchedPatients);
-            } catch (error) {
-                console.error("Error loading patients:", error);
-                setErrorLoadingPatients(error.message || "Failed to load patient data.");
-            } finally {
-                setIsLoadingPatients(false);
-            }
-        };
-
-        loadPatients();
-
-        const intervalId = setInterval(() => {
-            const isInputFocused = document.activeElement.tagName === 'INPUT';
-            const isChatting = !!selectedPatient;
-
-            if (!isChatting && !isInputFocused) {
-                loadPatients();
-            }
-        }, 15000);
-
-        return () => clearInterval(intervalId);
-
+        fetchAssistant()
+            .then(({provider, model}) => setAssistantNote(ASSISTANT_NOTES[provider](model)))
+            .catch(() => {}); // the page already says when the server can't be reached
     }, []);
 
-    const handlePatientSelect = (patient) => {
-        setSelectedPatient(patient);
-        setShowMedicalRecordSummary(false);
-        setShowVitals(false);
-        setChatMessages([
-            {
-                id: Date.now(),
-                text: `Chat with AI assistant about ${patient.name} (Room: ${patient.room}). Assigned staff: ${(patient.assignedStaff || []).map(s => s.name + ' (' + s.role + ')').join(', ') || 'None'}.`,
-                sender: 'system'
-            }
-        ]);
-        setCurrentMessage("What's the patient's vitals, information and clinical summary?");
-    };
+    const addMessages = useCallback((patientId, added) => {
+        setChats(all => ({...all, [patientId]: [...(all[patientId] || []), ...added]}));
+    }, []);
 
-    const handleSendMessage = async () => {
-        if (currentMessage.trim() === '' || !selectedPatient || !currentUser || isSending) return;
-
-        const userMessage = {
-            id: Date.now(),
-            text: currentMessage,
-            sender: 'user',
-        };
-        setChatMessages(prevMessages => [...prevMessages, userMessage]);
-        const messageToSend = currentMessage;
-        setCurrentMessage('');
-        setIsSending(true);
-
-        try {
-            const response = await sendChatMessagePost(currentUser, selectedPatient, messageToSend);
-            console.log("API response:", response);
-
-            if (response && response.reply) {
-                const botMessage = {
-                    id: Date.now() + 1,
-                    text: response.reply,
-                    sender: 'bot',
-                };
-                setChatMessages(prevMessages => [...prevMessages, botMessage]);
-            } else {
-                const fallbackBotMessage = {
-                    id: Date.now() + 1,
-                    text: "Received, but couldn't process AI response this time.",
-                    sender: 'bot'
-                };
-                setChatMessages(prevMessages => [...prevMessages, fallbackBotMessage]);
-            }
-        } catch (error) {
-            console.error("Error sending message:", error);
-            const errorMessage = {
-                id: Date.now() + 1,
-                text: `Error: ${error.message || 'Could not send message.'}`,
-                sender: 'system',
-            };
-            setChatMessages(prevMessages => [...prevMessages, errorMessage]);
-        } finally {
-            setIsSending(false);
-        }
-    };
-
-    if (isLoadingPatients) {
-        return <div className="info-message-patients">Loading patient data...</div>;
+    if (!hospital) {
+        return error
+            ? <div className="error-message-patients">{error}</div>
+            : <div className="info-message-patients">Loading patient data...</div>;
     }
 
-    if (errorLoadingPatients) {
-        return <div className="error-message-patients">Error: {errorLoadingPatients}</div>;
-    }
-
-    if (patients.length === 0 && !selectedPatient) {
-        return <div className="info-message-patients">No patients to display.</div>;
-    }
+    const sorted = [...patients].sort((a, b) => STATUS[a.status].order - STATUS[b.status].order);
+    const select = (patient) => setSearchParams({patient: patient.patient_id});
 
     return (
         <div className="patients-status-page-container">
             <div className="patients-list-sidebar">
-                <h2 style={{backgroundColor: '#f0f0f0', color: '#003b5e'}}>Patient Overview</h2>
+                <h2 style={headingStyle}>Patient Overview</h2>
+                {error && <p className="form-error" role="alert">{error}</p>}
                 <div className="patients-table-scrollable">
                     <table>
                         <thead>
@@ -347,11 +72,14 @@ function PatientsStatusPage({currentUser}) {
                         </tr>
                         </thead>
                         <tbody>
-                        {patients.map((patient) => (
+                        {sorted.map(patient => (
                             <tr
-                                key={patient.id}
-                                className={`${(statusMap[patient.status] || {className: 'status-pending'}).className} ${selectedPatient?.id === patient.id ? 'selected-patient-row' : ''}`}
-                                onClick={() => handlePatientSelect(patient)}
+                                key={patient.patient_id}
+                                className={`${STATUS[patient.status].className} ${patient === selected ? 'selected-patient-row' : ''}`}
+                                onClick={() => select(patient)}
+                                onKeyDown={event => event.key === 'Enter' && select(patient)}
+                                tabIndex={0}
+                                aria-selected={patient === selected}
                             >
                                 <td>{patient.room}</td>
                                 <td>{patient.name}</td>
@@ -361,60 +89,35 @@ function PatientsStatusPage({currentUser}) {
                         </tbody>
                     </table>
                 </div>
+                <div className="status-key">
+                    <span className="status-urgent">Urgent</span>
+                    <span className="status-ready">Ready to go home</span>
+                    <span className="status-pending">Not ready yet</span>
+                </div>
             </div>
+
             <div className="main-content-area">
-                {selectedPatient ? (
+                {selected ? (
                     <>
                         <div className="middle-top-content">
-                            {selectedPatient.assignedStaff && selectedPatient.assignedStaff.length > 0 ? (
-                                <div className="assigned-staff-details">
-                                    <strong style={{fontSize: '2em', paddingLeft: '70px', color: '#003b5e'}}>Assigned
-                                        Staff:</strong>
-                                    <ul>
-                                        {selectedPatient.assignedStaff.map(staff => (
-                                            <ol style={{fontSize: '1.8em', textDecoration: 'underline'}}
-                                                key={staff.name}>{staff.name} ({staff.role})</ol>
-                                        ))}
-                                    </ul>
-                                </div>
-                            ) : (
-                                <p style={{color: 'orange', fontStyle: 'italic'}}>No assigned staff information to
-                                    display for {selectedPatient.name} (either not present or empty).</p>
-                            )}
-                        </div>
-
-                        <div className="chat-module-container">
-                            <h3 style={{fontSize: '1.8em', backgroundColor: '#f0f0f0', color: '#003b5e'}}>Chat with an
-                                AI assistant
-                                about {selectedPatient.name} (Room: {selectedPatient.room})</h3>
-                            <div className="chat-messages-container">
-{chatMessages.map(msg => (
-    <div key={msg.id} className={`chat-message ${msg.sender}`}>
-        {msg.sender === 'bot' ? (
-            <div className="markdown-message">
-                <ReactMarkdown>{msg.text}</ReactMarkdown>
-            </div>
-        ) : (
-            <p style={{fontSize: '1.2em'}}>{msg.text}</p>
-        )}
-    </div>
-))}
-                                <div ref={chatMessagesEndRef}/>
-                            </div>
-                            <div className="chat-input-area">
-                                <input
-                                    type="text"
-                                    value={currentMessage}
-                                    onChange={(e) => setCurrentMessage(e.target.value)}
-                                    onKeyPress={(e) => e.key === 'Enter' && !isSending && handleSendMessage()}
-                                    placeholder="Type your message..."
-                                    disabled={isSending}
-                                />
-                                <button onClick={handleSendMessage} disabled={isSending}>
-                                    {isSending ? 'Sending...' : 'Send'}
-                                </button>
+                            <div className="assigned-staff-details">
+                                <strong style={{fontSize: '2em', color: '#003b5e'}}>Assigned Staff:</strong>
+                                <ul>
+                                    {selected.assigned_staff.map(parseStaff).map(({name, role}) => (
+                                        <li key={name}>{name}{role && ` (${role})`}</li>
+                                    ))}
+                                    {selected.assigned_staff.length === 0 && <li>Nobody yet</li>}
+                                </ul>
                             </div>
                         </div>
+                        <PatientChat
+                            key={selected.patient_id}
+                            patient={selected}
+                            language={language}
+                            assistantNote={assistantNote}
+                            messages={chats[selected.patient_id] || []}
+                            onMessages={added => addMessages(selected.patient_id, added)}
+                        />
                     </>
                 ) : (
                     <div className="placeholder-content-centered">
@@ -425,36 +128,23 @@ function PatientsStatusPage({currentUser}) {
             </div>
 
             <div className="actions-panel-area">
-                <h3 style={{fontSize: '1.8em', backgroundColor: '#f0f0f0', color: '#003b5e'}}> Further actions </h3>
+                <h3 style={{...headingStyle, fontSize: '1.8em'}}>Further actions</h3>
                 <div className="action-buttons-container">
-                    <button className="action-button" onClick={() => handleActionButtonClick('Medical Record')}>
-                        <img src={`${process.env.PUBLIC_URL}/patient_status_page/medical_record_icone.jpg`}
-                             alt="Medical Record"/>
-                        <span>Medical Record</span>
-                    </button>
-                    {showMedicalRecordSummary && selectedPatient && (
-                        <PatientMedicalSummary
-                            patientInfo={patientMedicalData}
-                            isLoading={isLoadingMedicalData}
-                            error={errorMedicalData}
-                        />
-                    )}
-
-                    <button className="action-button" onClick={() => handleActionButtonClick('Vitals')}>
-                        <img src={`${process.env.PUBLIC_URL}/patient_status_page/vitals_icone.jpg`} alt="Vitals"/>
-                        <span>Vitals</span>
-                    </button>
+                    {PANELS.map(({id, title, icon}) => (
+                        <button key={id} className="action-button" disabled={!selected} aria-expanded={openPanel === id}
+                                onClick={() => setOpenPanel(openPanel === id ? null : id)}>
+                            <img src={`${process.env.PUBLIC_URL}/patient_status_page/${icon}`} alt=""/>
+                            <span>{title}</span>
+                        </button>
+                    ))}
                 </div>
-                                {showVitals && selectedPatient && selectedPatientVitals && (
+                {selected && openPanel === 'record' && <PatientMedicalSummary patient={selected}/>}
+                {selected && openPanel === 'vitals' && (
                     <div className="vitals-display-container">
-                        <h4>Vitals for {selectedPatient.name}</h4>
-
-                        {/* live mini-plots */}
-                        <VisualCharts
-                            bpSys={Number(selectedPatientVitals.BP.value.split('/')[0])}  // e.g. 120
-                            hr={Number(selectedPatientVitals.HR.value)}                   // e.g. 75
-                            spo2={Number(selectedPatientVitals.SpO2.value)}               // e.g. 98
-                        />
+                        <h4>Vitals for {selected.name}</h4>
+                        <VitalsCharts vitals={selected.vitals} abnormal={selected.abnormal_vitals}
+                                      worsening={selected.worsening_vitals}/>
+                        <VitalsForm key={selected.patient_id} patientId={selected.patient_id} onSaved={reload}/>
                     </div>
                 )}
             </div>

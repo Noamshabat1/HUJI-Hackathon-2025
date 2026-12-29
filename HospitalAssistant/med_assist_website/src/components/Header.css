@@ -104,4 +104,86 @@
     color: inherit; /* Inherit color from parent (app-header, which is white) */
     display: flex; /* Ensures the link takes up space correctly if needed */
     align-items: center;
-} 
+}
+
+.header-sample-note {
+    font-size: 0.9em;
+}
+
+.notifications {
+    position: relative;
+}
+
+.notifications .header-icon-button {
+    position: relative;
+}
+
+.notifications-count {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    min-width: 17px;
+    padding: 0 3px;
+    box-sizing: border-box;
+    border-radius: 9px;
+    background-color: #c62828;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 17px;
+}
+
+.notifications-panel {
+    position: absolute;
+    top: 44px;
+    right: 0;
+    width: min(340px, calc(100vw - 32px));
+    max-height: 60vh;
+    overflow-y: auto;
+    border: 1px solid #dde5ea;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #333;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.notifications-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-bottom: 1px solid #e8eef1;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.notifications-item:hover {
+    background-color: #f4f7f9;
+}
+
+.notifications-item small {
+    color: #666;
+}
+
+.notifications-empty {
+    padding: 0 16px;
+}
+
+@media (max-width: 700px) {
+    .greeting-text {
+        display: none;
+    }
+
+    .notifications {
+        position: static;
+    }
+
+    .notifications-panel {
+        top: 60px;
+        right: 16px;
+    }
+}

@@ -1,111 +1,29 @@
-// This file will contain functions to interact with the backend patient API.
+// Everything the screens ask the server about patients.
+import {request} from './request';
 
-const API_BASE_URL = 'http://localhost:8003'; // IMPORTANT: Replace YOUR_BACKEND_PORT with your actual backend port
-
-export const fetchPatients = async () => {
-    try {
-        const response = await fetch(`${API_BASE_URL}/hospital`); // Assuming your endpoint is /patients
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status} - ${response.statusText}`);
-        }
-        const hospitalData = await response.json();
-        const allPatients = [];
-
-        if (hospitalData && hospitalData.wards) {
-            hospitalData.wards.forEach(ward => {
-                if (ward.patients) {
-                    ward.patients.forEach(patient => {
-                        const transformedStaff = patient.assigned_staff ? patient.assigned_staff.map(staffString => {
-                            const match = staffString.match(/(.*)\s\((.*)\)/);
-                            if (match && match[1] && match[2]) {
-                                return {name: match[1].trim(), role: match[2].trim()};
-                            }
-                            return {name: staffString, role: 'Unknown'}; // Fallback
-                        }) : [];
-
-                        let mappedStatus = 'pending'; // Default status
-                        if (patient.status) {
-                            switch (patient.status.toLowerCase()) {
-                                case 'stable':
-                                    mappedStatus = 'pending'; // Or another appropriate status like 'ready_to_discharge'
-                                    break;
-                                // Add cases for other statuses your API might return
-                                case 'urgent':
-                                    mappedStatus = 'urgent';
-                                    break;
-                                case 'ready_for_discharge':
-                                    mappedStatus = 'ready_to_discharge';
-                                    break;
-                                default:
-                                    mappedStatus = 'pending';
-                            }
-                        }
-
-                        allPatients.push({
-                            id: patient.patient_id,
-                            name: patient.name,
-                            room: patient.room,
-                            reason: patient.reason,
-                            status: mappedStatus,
-                            assignedStaff: transformedStaff,
-                            // Include other fields if your frontend expects them from the patient object
-                            // For example, age: patient.age if it exists and is needed directly
-                        });
-                    });
-                }
-            });
-        }
-        return allPatients;
-    } catch (error) {
-        console.error("Failed to fetch hospital/patient data:", error);
-        throw error;
-    }
+/** 'Dr. Levi (Surgeon)' -> {name: 'Dr. Levi', role: 'Surgeon'} */
+export const parseStaff = (text) => {
+    const match = text.match(/^(.*)\s\((.*)\)$/);
+    return match ? {name: match[1], role: match[2]} : {name: text, role: ''};
 };
 
-export const fetchPatientById = async (patientId) => {
-    try {
-        const response = await fetch(`${API_BASE_URL}/patients/${patientId}`); // Assuming your endpoint is /patients/:id
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status} - ${response.statusText}`);
-        }
-        const data = await response.json();
-        return data;
-    } catch (error) {
-        console.error(`Failed to fetch patient ${patientId}:`, error);
-        throw error;
-    }
-};
+const patientPath = (patientId) => `/patients/${encodeURIComponent(patientId)}`;
 
-export const sendChatMessagePost = async (loggedInUser, selectedPatient, message) => {
-    const payload = {
-        userId: loggedInUser.username,
-        userName: loggedInUser.name,
-        patientId: selectedPatient.id,
-        patientName: selectedPatient.name,
-        message: message,
-        timestamp: new Date().toISOString(),
-    };
+export const fetchHospital = () => request('/hospital');
 
-    const requestUrl = `${API_BASE_URL}/chat`; // Assuming your chat endpoint is /chat for POST requests
+export const addVitals = (patientId, readings) =>
+    request(`${patientPath(patientId)}/vitals`, {method: 'POST', body: readings});
 
-    try {
-        const response = await fetch(requestUrl, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(payload),
-        });
+export const finishItem = (patientId, itemId) =>
+    request(`${patientPath(patientId)}/items/${encodeURIComponent(itemId)}/done`, {method: 'POST'});
 
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status} - ${response.statusText}`);
-        }
-        const data = await response.json();
-        return data;
-    } catch (error) {
-        console.error("Failed to send chat message via POST:", error);
-        throw error;
-    }
-};
+export const dischargePatient = (patientId) => request(patientPath(patientId), {method: 'DELETE'});
 
-// Add more functions as needed (e.g., createPatient, updatePatient, deletePatient) 
+export const fetchNotifications = () => request('/notifications');
+
+export const markNotificationsRead = () => request('/notifications/read', {method: 'POST'});
+
+export const fetchAssistant = () => request('/assistant');
+
+export const sendChatMessage = ({patientId, message, language, history}) =>
+    request('/chat', {method: 'POST', body: {patientId, message, language, history}});

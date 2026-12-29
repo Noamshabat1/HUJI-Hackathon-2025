@@ -1,0 +1,70 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: HospitalAssistant
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest
+
+  website:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: HospitalAssistant/med_assist_website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+
+  # The one command from the README, on the systems people use
+  start:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start the app and log in
+        shell: bash
+        env:
+          BROWSER: none
+        run: |
+          python start.py > start.log 2>&1 &
+          for _ in $(seq 1 120); do
+            sleep 3
+            curl -sf -o page.html http://localhost:3000/ && break
+          done
+          cat start.log
+          grep -q "MedAssist AI" page.html
+          curl -sf -H "Content-Type: application/json" \
+            -d '{"username": "doctor1", "password": "password123"}' \
+            http://localhost:8003/login | grep -q token

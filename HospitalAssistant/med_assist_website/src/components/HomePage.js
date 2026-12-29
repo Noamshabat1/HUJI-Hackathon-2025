@@ -10,40 +10,36 @@ const services = [
         title: 'Patient Status',
         icon: `${process.env.PUBLIC_URL}/home_page/PatientIcon.jpg`,
         alt: 'Patient in bed with doctor',
-        linkTo: '/patients-status' // Lien existant
+        linkTo: '/patients-status'
     },
     {
         id: 'staff',
         title: 'Staff Overview',
         icon: `${process.env.PUBLIC_URL}/home_page/Staff Icon.avif`,
         alt: 'Medical staff group',
-        linkTo: '/staff' // Exemple de lien, à définir
+        linkTo: '/staff'
     },
     {
         id: 'stats',
         title: 'Hospital Stats',
         icon: `${process.env.PUBLIC_URL}/home_page/Stats Icon.png`,
         alt: 'Bar chart statistics',
-        linkTo: '/statistics' // Exemple de lien, à définir
+        linkTo: '/statistics'
     },
     {
         id: 'release',
         title: 'Discharge Center',
         icon: `${process.env.PUBLIC_URL}/home_page/Release Assistance Icon.png`,
         alt: 'Patient in wheelchair with assistant',
-        linkTo: '/discharge' // Exemple de lien, à définir
+        linkTo: '/discharge'
     }
 ];
 
-function HomePage({currentUser}) {
+function HomePage() {
     // Set the document title when the component mounts
     useEffect(() => {
         document.title = "MedAssist AI - Dashboard";
-        // Optional: Reset the title when the component unmounts if needed
-        // return () => {
-        //   document.title = "MedAssist AI - Log in"; // Or your default title
-        // };
-    }, []); // Empty dependency array means this effect runs once on mount
+    }, []);
 
     const heroStyle = {
         backgroundImage: `url(${heroBackgroundImage})`
@@ -79,4 +75,4 @@ function HomePage({currentUser}) {
     );
 }
 
-export default HomePage; 
+export default HomePage;

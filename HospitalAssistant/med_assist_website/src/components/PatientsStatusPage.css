@@ -41,7 +41,7 @@
 
 .patients-table-scrollable th,
 .patients-table-scrollable td {
-    padding: 10px;
+    padding: 10px 8px;
     border-bottom: 1px solid #eee;
     text-align: left;
     font-size: 0.9em;
@@ -189,7 +189,7 @@
 .chat-message p {
     margin: 0;
     font-size: 0.95em;
-    text-align: left;
+    text-align: start; /* right for Hebrew, left for English */
 }
 
 .chat-message.user {
@@ -252,9 +252,8 @@
 /* Ajustement du panneau d'actions (droite) */
 /* Nouvelle version améliorée pour .actions-panel-area */
 .actions-panel-area {
-    flex: 0 0 auto; /* Permet au panneau de s'adapter à son contenu */
-    min-width: 350px; /* Largeur minimale pour que ce soit lisible */
-    max-width: 450px; /* Largeur maximale pour éviter qu'il ne soit trop grand */
+    box-sizing: border-box;
+    flex: 0 0 410px; /* one width, so the chat doesn't move when a panel opens */
     padding: 20px;
     border-left: 1px solid #ccc;
     overflow-y: auto; /* Important pour le défilement du résumé si long */
@@ -381,28 +380,158 @@
     margin-bottom: 2px; /* Espacement entre les éléments de liste */
     color: #555;
     line-height: 1.4;
-    overflow: hidden; /* Gère le débordement des éléments de liste */
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-/* Styles for loading and error messages */
-.medical-summary-info,
-.medical-summary-error {
-    text-align: center;
-    padding: 20px;
-    margin-top: 20px;
-    font-size: 1.4rem; /* Police plus grande */
-    font-style: italic;
-}
-
-.medical-summary-error {
-    color: #d9534f;
-    font-weight: bold;
+    overflow-wrap: anywhere;
 }
 
 .chat-message.bot > .markdown-message {
-    text-align: left;
+    text-align: start;
     font-size: 1.1em;
     line-height: 1.5;
+}
+
+.assigned-staff-details ul {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.8em;
+}
+
+.patients-table-scrollable tbody tr {
+    cursor: pointer;
+}
+
+.status-key {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.status-key span {
+    flex: 1;
+    padding: 4px;
+    border-radius: 4px;
+    font-size: 0.8em;
+}
+
+.action-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.vitals-display-container,
+.medical-summary-container {
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.vitals-display-container h4 {
+    margin: 20px 0 12px;
+}
+
+.vitals-pane-chart {
+    position: relative;
+    height: 150px;
+    background-color: #fff;
+    border-radius: 4px;
+}
+
+.vitals-pane-title,
+.vitals-pane-value {
+    position: absolute;
+    top: 6px;
+    font-weight: bold;
+}
+
+.vitals-pane-title {
+    left: 8px;
+    font-size: 0.8em;
+    line-height: 1.5;
+}
+
+.vitals-pane-value {
+    right: 8px;
+}
+
+/* Keeps its height when there is nothing to say, so the charts never jump */
+.vitals-pane-note {
+    min-height: 1.3em;
+    margin: 4px 0 10px;
+    color: #8a1f2d;
+    font-size: 0.9em;
+    text-align: left;
+}
+
+.vitals-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px;
+    background-color: #fff;
+    border-radius: 4px;
+    text-align: left;
+    font-size: 0.9em;
+}
+
+.vitals-form input {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.vitals-form button,
+.vitals-form .form-error {
+    grid-column: 1 / -1;
+}
+
+.vitals-form button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #007bff;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.vitals-form button:disabled,
+.chat-input-area button:disabled {
+    background-color: #7fbcff;
+    cursor: default;
+}
+
+/* On a phone or a small tablet the three columns go under each other */
+@media (max-width: 1100px) {
+    .patients-status-page-container {
+        flex-direction: column;
+        height: auto;
+        min-height: calc(100vh - 60px);
+    }
+
+    .patients-list-sidebar {
+        flex: none;
+        border-right: none;
+    }
+
+    .patients-table-scrollable {
+        max-height: 40vh;
+    }
+
+    .main-content-area {
+        flex: none;
+        min-width: 0;
+        overflow: visible;
+    }
+
+    .chat-messages-container {
+        max-height: 60vh;
+    }
+
+    .actions-panel-area {
+        flex: none;
+        border-left: none;
+    }
 }

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {authService} from '../services/authService'; // Import the auth service
 import './LoginPage.css'; // Import the new CSS file
 
@@ -8,26 +8,20 @@ function LoginPage({onLogin}) {
     const [error, setError] = useState(''); // State for login errors
     const [isLoading, setIsLoading] = useState(false); // State for loading indicator
 
+    useEffect(() => {
+        document.title = "MedAssist AI - Log in";
+    }, []);
+
     const handleLogin = async (e) => {
         e.preventDefault();
         setError(''); // Clear previous errors
         setIsLoading(true);
         try {
-            // Use the authService to login
-            await authService.login(username, password);
-            console.log('Login successful for:', username);
-            onLogin(); // Call the onLogin prop function if credentials are valid
+            onLogin(await authService.login(username, password));
         } catch (err) {
-            console.error('Login failed:', err.message);
-            setError(err.message || 'Login failed. Please try again.');
-        } finally {
+            setError(err.message);
             setIsLoading(false);
         }
-    };
-
-    const handleForgotPasswordClick = (e) => {
-        e.preventDefault(); // Prevent the default anchor tag behavior
-        alert("This feature doesn't work yet");
     };
 
     return (
@@ -64,12 +58,9 @@ function LoginPage({onLogin}) {
                 <button type="submit" className="login-button" disabled={isLoading}>
                     {isLoading ? 'Logging in...' : 'Log in'}
                 </button>
-                <div className="forgot-password">
-                    <a href="#" onClick={handleForgotPasswordClick}>Forgot Password?</a>
-                </div>
             </form>
         </div>
     );
 }
 
-export default LoginPage; 
+export default LoginPage;

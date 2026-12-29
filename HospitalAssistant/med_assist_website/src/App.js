@@ -9,30 +9,37 @@ import LoginPage from './components/LoginPage';
 import HomePage from './components/HomePage';
 import Header from './components/Header';
 import PatientsStatusPage from './components/PatientsStatusPage';
+import StaffPage from './components/StaffPage';
+import StatisticsPage from './components/StatisticsPage';
+import DischargePage from './components/DischargePage';
 import {authService} from './services/authService';
+import {whenSignedOut} from './api/request';
 import './App.css';
 
-function App() {
-    const [isLoggedIn, setIsLoggedIn] = useState(!!authService.getCurrentUser());
-    const [currentUser, setCurrentUser] = useState(authService.getCurrentUser());
+const LANGUAGE_KEY = 'assistantLanguage';
 
-    const handleLogin = () => {
-        const user = authService.getCurrentUser();
-        if (user) {
-            setIsLoggedIn(true);
-            setCurrentUser(user);
-        } else {
-            setIsLoggedIn(false);
-            setCurrentUser(null);
-        }
+function App() {
+    const [currentUser, setCurrentUser] = useState(authService.getCurrentUser());
+    const isLoggedIn = !!currentUser;
+    // The language the assistant answers in
+    const [language, setLanguage] = useState(localStorage.getItem(LANGUAGE_KEY) || 'english');
+
+    const toggleLanguage = () => {
+        const next = language === 'english' ? 'hebrew' : 'english';
+        localStorage.setItem(LANGUAGE_KEY, next);
+        setLanguage(next);
     };
 
     const handleLogout = async () => {
         await authService.logout();
-        setIsLoggedIn(false);
         setCurrentUser(null);
-        document.title = "MedAssist AI - Log in";
     };
+
+    useEffect(() => {
+        whenSignedOut(() => setCurrentUser(null));
+    }, []);
+
+    const forStaff = (page) => isLoggedIn ? page : <Navigate to="/login"/>;
 
     useEffect(() => {
         document.body.style.backgroundImage = `url(${process.env.PUBLIC_URL}/global/hospital_background.jpg)`;
@@ -66,20 +73,25 @@ function App() {
     return (
         <Router>
             <div className={`App ${isLoggedIn ? 'App-with-header' : ''}`}>
-                {isLoggedIn && <Header currentUser={currentUser} onLogout={handleLogout}/>}
+                {isLoggedIn && (
+                    <Header
+                        currentUser={currentUser}
+                        language={language}
+                        onToggleLanguage={toggleLanguage}
+                        onLogout={handleLogout}
+                    />
+                )}
                 <Routes>
                     <Route
                         path="/login"
-                        element={isLoggedIn ? <Navigate to="/"/> : <LoginPage onLogin={handleLogin}/>}
+                        element={isLoggedIn ? <Navigate to="/"/> : <LoginPage onLogin={setCurrentUser}/>}
                     />
-                    <Route
-                        path="/"
-                        element={isLoggedIn ? <HomePage currentUser={currentUser}/> : <Navigate to="/login"/>}
-                    />
-                    <Route
-                        path="/patients-status"
-                        element={isLoggedIn ? <PatientsStatusPage currentUser={currentUser}/> : <Navigate to="/login"/>}
-                    />
+                    <Route path="/" element={forStaff(<HomePage/>)}/>
+                    <Route path="/patients-status" element={forStaff(<PatientsStatusPage language={language}/>)}/>
+                    <Route path="/staff" element={forStaff(<StaffPage/>)}/>
+                    <Route path="/statistics" element={forStaff(<StatisticsPage/>)}/>
+                    <Route path="/discharge" element={forStaff(<DischargePage/>)}/>
+                    <Route path="*" element={<Navigate to="/"/>}/>
                 </Routes>
             </div>
         </Router>

@@ -67,20 +67,6 @@
     cursor: not-allowed;
 }
 
-.forgot-password {
-    margin-top: 15px;
-    font-size: 12px;
-}
-
-.forgot-password a {
-    color: white;
-    text-decoration: none;
-}
-
-.forgot-password a:hover {
-    text-decoration: underline;
-}
-
 .error-message {
     color: red;
     background-color: #ffdddd;
