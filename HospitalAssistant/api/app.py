@@ -1,5 +1,5 @@
 import pathlib
-from typing import List
+from typing import List, Optional
 
 from dotenv import load_dotenv
 
@@ -20,6 +20,7 @@ from core.schemas import (
     HospitalSnapshot,
     LoginRequest,
     LoginResponse,
+    MonitorSchema,
     NotificationSchema,
     PatientCreate,
     PatientDetail,
@@ -109,6 +110,13 @@ def ward_status(ward_id: str):
 @router.get("/patients/{pid}", response_model=PatientDetail)
 def get_patient(pid: str):
     return database.patient(pid).to_dict()
+
+
+@router.get("/patients/{pid}/monitor", response_model=Optional[MonitorSchema])
+def get_monitor(pid: str):
+    """The monitor's recording, or null. It is long, so the hospital's own answer leaves it out."""
+    recording = database.patient(pid).monitor
+    return recording.to_dict() if recording else None
 
 
 @router.post("/patients", status_code=201, response_model=PatientDetail)

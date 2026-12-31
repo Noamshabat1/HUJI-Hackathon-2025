@@ -5,8 +5,8 @@ import {fetchAssistant, parseStaff} from '../api/patientApi';
 import useHospital from '../hooks/useHospital';
 import PatientChat from './PatientChat';
 import PatientMedicalSummary from './PatientMedicalSummary';
-import VitalsCharts from './VitalsCharts';
 import VitalsForm from './VitalsForm';
+import VitalsMonitor from './VitalsMonitor';
 
 // The order of the list, and the color of each row
 const STATUS = {
@@ -142,9 +142,9 @@ function PatientsStatusPage({language}) {
                 {selected && openPanel === 'vitals' && (
                     <div className="vitals-display-container">
                         <h4>Vitals for {selected.name}</h4>
-                        <VitalsCharts vitals={selected.vitals} abnormal={selected.abnormal_vitals}
-                                      worsening={selected.worsening_vitals}/>
-                        <VitalsForm key={selected.patient_id} patientId={selected.patient_id} onSaved={reload}/>
+                        <VitalsMonitor key={`monitor ${selected.patient_id}`} patient={selected}
+                                       ranges={hospital.normal_ranges}/>
+                        <VitalsForm key={`form ${selected.patient_id}`} patientId={selected.patient_id} onSaved={reload}/>
                     </div>
                 )}
             </div>

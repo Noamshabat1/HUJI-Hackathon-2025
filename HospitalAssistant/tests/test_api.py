@@ -18,7 +18,7 @@ def find(database, status):
 
 # ---------- Signing in ----------
 @pytest.mark.parametrize("method,path", [
-    ("get", "/hospital"), ("get", "/wards/A1"), ("get", "/patients/P-100"), ("post", "/patients"),
+    ("get", "/hospital"), ("get", "/wards/A1"), ("get", "/patients/P-100"), ("get", "/patients/P-100/monitor"), ("post", "/patients"),
     ("post", "/patients/P-100/vitals"), ("post", "/patients/P-100/items/x/done"), ("delete", "/patients/P-100"),
     ("get", "/notifications"), ("post", "/notifications/read"), ("get", "/assistant"), ("post", "/chat"),
     ("post", "/logout"),
@@ -67,10 +67,42 @@ def test_the_sample_file_holds_only_what_was_entered():
 
 def test_unknown_things_are_404(client):
     assert client.get("/patients/nope").status_code == 404
+    assert client.get("/patients/nope/monitor").status_code == 404
     assert client.get("/wards/nope").status_code == 404
     assert client.post("/patients/nope/vitals", json=[{"name": "HR", "value": 70}]).status_code == 404
     assert client.delete("/patients/nope").status_code == 404
     assert client.post("/patients/P-100/items/nope/done").status_code == 404
+
+
+def test_the_long_recording_comes_only_when_asked_for(client):
+    assert "monitor" not in client.get("/hospital").text
+    recording = client.get("/patients/P-121/monitor").json()
+    assert len(recording["HR"]) == len(recording["RR"]) == len(recording["SpO2"]) > 1000
+    assert None in recording["SpO2"] and recording["BP"][-1]["diastolic"] == 83
+    assert client.get("/patients/P-106/monitor").json() is None  # stable, so staff check now and then
+
+
+def test_the_screen_gets_the_ranges_the_alerts_use(client):
+    ranges = client.get("/hospital").json()["normal_ranges"]
+    assert ranges["RR"] == {"low": 12, "high": 20, "lower_low": None, "lower_high": None}
+    assert (ranges["BP"]["high"], ranges["BP"]["lower_high"]) == (139, 89)
+
+
+def test_every_screen_tells_the_same_story(client):
+    """The chart's last point, the record, the bell, the discharge page and the chat."""
+    messages = {n["patient_id"]: n["message"] for n in client.get("/notifications").json()}
+    names = {"BP": "Blood pressure", "HR": "Heart rate", "RR": "Breathing rate", "SpO2": "Oxygen (SpO2)"}
+    for patient in (p for w in client.get("/hospital").json()["wards"] for p in w["patients"]):
+        latest = {v["name"]: v for v in sorted(patient["vitals"], key=lambda v: v["timestamp"])}
+        reply = client.post("/chat", json={"patientId": patient["patient_id"], "message": "vitals"}).json()["reply"]
+        blockers = " ".join(b["what"] for b in patient["blockers"])
+        for kind, v in latest.items():
+            number = f"{v['value']:g}" + (f"/{v['diastolic']:g}" if v["diastolic"] else "")
+            assert f"{names[kind]}: {number}" in reply
+            is_abnormal = kind in patient["abnormal_vitals"]
+            assert (f"{names[kind]} is {number}" in blockers) == is_abnormal
+            if patient["status"] == "urgent":
+                assert (f"{names[kind]} {number}" in messages[patient["patient_id"]]) == is_abnormal
 
 
 # ---------- Changes are saved ----------
@@ -85,12 +117,12 @@ def test_new_vitals_are_added_saved_and_reported(client, database, state_file):
     assert HospitalDatabase(DemoEMRConnector(state_file)).patient(pid).update_status() == "urgent"
     newest = client.get("/notifications").json()[0]
     assert (newest["patient_id"], newest["role"], newest["read"]) == (pid, "Doctor", False)
-    assert "BP 170/100 mmHg" in newest["message"]
+    assert "Blood pressure 170/100 mmHg" in newest["message"]
 
 
 @pytest.mark.parametrize("reading", [
     {"name": "SpO2", "value": 105}, {"name": "HR", "value": 0}, {"name": "HR", "value": -5},
-    {"name": "BP", "value": 120}, {"name": "BP", "value": 70, "diastolic": 120},
+    {"name": "RR", "value": 150}, {"name": "BP", "value": 120}, {"name": "BP", "value": 70, "diastolic": 120},
     {"name": "HR", "value": 70, "diastolic": 60}, {"name": "Mood", "value": 5},
 ])
 def test_impossible_readings_are_refused(client, reading):

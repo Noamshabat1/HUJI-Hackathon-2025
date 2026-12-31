@@ -59,8 +59,7 @@ class NotificationService:
         if now == before:
             return
         if now == "urgent":
-            readings = [v for v in patient.abnormal_vitals()]
-            message = "Needs attention: " + ", ".join(f"{v.type} {v.display()}" for v in readings)
+            message = "Needs attention: " + ", ".join(f"{v.full_name()} {v.display()}" for v in patient.abnormal_vitals())
             self.notify(patient, "Doctor", message)
         elif now == "ready_for_discharge":
             self.notify(patient, "Doctor", "Ready to go home")

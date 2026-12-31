@@ -53,7 +53,7 @@ def vital(kind, value, diastolic=None):
 
 @pytest.mark.parametrize("kind,value,diastolic", [
     ("BP", 128, 82), ("BP", 101, 60), ("BP", 139, 89), ("HR", 51, None), ("HR", 100, None),
-    ("SpO2", 94, None), ("SpO2", 100, None), ("Temp", 36, None), ("Temp", 38, None),
+    ("RR", 12, None), ("RR", 20, None), ("SpO2", 94, None), ("SpO2", 100, None), ("Temp", 36, None), ("Temp", 38, None),
 ])
 def test_normal_readings_are_not_flagged(kind, value, diastolic):
     assert vital(kind, value, diastolic).is_within_normal_range()
@@ -61,7 +61,7 @@ def test_normal_readings_are_not_flagged(kind, value, diastolic):
 
 @pytest.mark.parametrize("kind,value,diastolic", [
     ("BP", 140, 80), ("BP", 100, 70), ("BP", 130, 90), ("BP", 110, 59), ("HR", 50, None), ("HR", 101, None),
-    ("SpO2", 93, None), ("Temp", 35.9, None), ("Temp", 38.1, None),
+    ("RR", 11, None), ("RR", 21, None), ("SpO2", 93, None), ("Temp", 35.9, None), ("Temp", 38.1, None),
 ])
 def test_readings_outside_the_range_are_flagged_but_not_critical(kind, value, diastolic):
     reading = vital(kind, value, diastolic)
@@ -69,7 +69,8 @@ def test_readings_outside_the_range_are_flagged_but_not_critical(kind, value, di
 
 
 @pytest.mark.parametrize("kind,value,diastolic", [
-    ("BP", 90, 60), ("BP", 220, 100), ("HR", 40, None), ("HR", 131, None), ("SpO2", 91, None), ("Temp", 35, None),
+    ("BP", 90, 60), ("BP", 220, 100), ("HR", 40, None), ("HR", 131, None), ("RR", 8, None), ("RR", 25, None),
+    ("SpO2", 91, None), ("Temp", 35, None),
 ])
 def test_one_critical_reading_makes_the_patient_urgent(make_patient, kind, value, diastolic):
     assert vital(kind, value, diastolic).is_critical()

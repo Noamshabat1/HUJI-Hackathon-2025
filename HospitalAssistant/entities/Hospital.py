@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Any, Optional
 
 from entities.Patient import Patient
+from entities.VitalSign import normal_ranges
 from entities.Ward import Ward
 
 
@@ -94,6 +95,7 @@ class Hospital:
             "utilisation": round(self.bed_utilisation(), 2),
             "average_patient_risk": round(self.average_patient_risk(), 2),
             "average_days_in_hospital": round(self.average_days_in_hospital(), 1),
+            "normal_ranges": normal_ranges(),
             "bottlenecks": self.get_bottlenecks(),
             "wards": wards_data,
         }

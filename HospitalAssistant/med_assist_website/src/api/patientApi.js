@@ -11,6 +11,8 @@ const patientPath = (patientId) => `/patients/${encodeURIComponent(patientId)}`;
 
 export const fetchHospital = () => request('/hospital');
 
+export const fetchMonitor = (patientId) => request(`${patientPath(patientId)}/monitor`);
+
 export const addVitals = (patientId, readings) =>
     request(`${patientPath(patientId)}/vitals`, {method: 'POST', body: readings});
 

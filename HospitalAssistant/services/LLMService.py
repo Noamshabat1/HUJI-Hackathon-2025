@@ -17,7 +17,11 @@ from services.record_answers import answer_from_record, facts_behind
 # Between the AI's answer and the record's own lines, which can hold names
 FACTS_LINE = "\n\n---\n\n"
 
-VITAL_NAMES = {"BP": "Blood pressure", "HR": "Heart rate (pulse)", "SpO2": "Oxygen saturation (SpO2)", "Temp": "Temperature"}
+# With the other words people use for them, so the AI finds what it is asked about
+VITAL_NAMES = {
+    "BP": "Blood pressure", "HR": "Heart rate (pulse)", "RR": "Breathing rate (respiratory rate)",
+    "SpO2": "Oxygen saturation (SpO2)", "Temp": "Temperature",
+}
 
 INSTRUCTIONS = """You help hospital staff read one patient's record.
 Answer only from the record below. If the record doesn't hold the answer, say so.

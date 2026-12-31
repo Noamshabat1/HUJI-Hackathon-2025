@@ -3,16 +3,6 @@ import userEvent from '@testing-library/user-event';
 import App from './App';
 import {startFakeServer} from './testing/fakeServer';
 
-// Charts need a real browser. Here it is enough to see which numbers they get
-jest.mock('react-chartjs-2', () => ({
-    Line: ({data, 'aria-label': label}) => (
-        <div aria-label={label}>{data.datasets.map(set => set.data.map(point => point.y).join(',')).join(' / ')}</div>
-    ),
-}));
-
-jest.mock('chart.js', () => ({Chart: {register: () => {}}}));
-jest.mock('chartjs-adapter-date-fns', () => ({}));
-
 let server;
 
 beforeEach(() => {
@@ -100,13 +90,32 @@ describe('patients', () => {
         openAt('/patients-status');
         userEvent.click(await screen.findByText('Omer Katz'));
         userEvent.click(screen.getByRole('button', {name: 'Vitals'}));
-        expect(screen.getByText('150/95 mmHg')).toBeInTheDocument();
-        expect(screen.getByText('86%')).toBeInTheDocument();
-        expect(screen.getByLabelText('SpO₂ over time')).toHaveTextContent('86');
-        expect(screen.getByText('Outside the normal range, getting worse')).toBeInTheDocument();
+        expect(screen.getByText('150/95')).toBeInTheDocument();
+        expect(screen.getByText('86')).toBeInTheDocument();
+        expect(screen.getByText('Low, falling')).toBeInTheDocument();
+        expect(await screen.findByText('Normal 94% or more')).toBeInTheDocument();
         userEvent.click(screen.getByText('Dana Levi'));
-        expect(screen.getByText('110/70 mmHg')).toBeInTheDocument();
-        expect(screen.queryByText('150/95 mmHg')).not.toBeInTheDocument();
+        expect(screen.getByText('110/70')).toBeInTheDocument();
+        expect(screen.queryByText('150/95')).not.toBeInTheDocument();
+        expect(screen.queryByText(/^(High|Low|Lower number|Upper (high|low))\b(?! blood)/)).not.toBeInTheDocument();
+    });
+
+    test('a monitored patient gets a line, and it never stays for the next patient', async () => {
+        openAt('/patients-status?patient=P-2');
+        userEvent.click(await screen.findByRole('button', {name: 'Vitals'}));
+        const heartLine = () => screen.getByRole('img', {name: 'Heart rate, 24 hours'}).querySelector('.monitor-line').getAttribute('d');
+        await waitFor(() => expect(heartLine()).toMatch(/^M.*L.*M/)); // the gap lifts the line
+        userEvent.click(screen.getByText('Dana Levi'));
+        expect(heartLine()).toBe('');
+        expect(screen.getByRole('img', {name: 'Heart rate, 24 hours'}).querySelectorAll('circle')).toHaveLength(1);
+    });
+
+    test('vitals still show when the monitor recording can\'t be read', async () => {
+        server.isMonitorDown = true;
+        openAt('/patients-status?patient=P-2');
+        userEvent.click(await screen.findByRole('button', {name: 'Vitals'}));
+        await waitFor(() => expect(lastCall('GET', '/patients/P-2/monitor')).toBeDefined());
+        expect(screen.getByText('150/95')).toBeInTheDocument();
     });
 
     test('new readings are saved and shown', async () => {
@@ -115,9 +124,11 @@ describe('patients', () => {
         const save = screen.getByRole('button', {name: 'Save readings'});
         expect(save).toBeDisabled();
         userEvent.type(screen.getByLabelText('Heart rate'), '88');
+        userEvent.type(screen.getByLabelText('Breathing rate'), '18');
         userEvent.click(save);
-        expect(await screen.findByText('88 bpm')).toBeInTheDocument();
-        expect(lastCall('POST', '/patients/P-1/vitals').body).toEqual([{name: 'HR', value: 88}]);
+        expect(await screen.findByText('88')).toBeInTheDocument();
+        expect(screen.getByRole('img', {name: 'Heart rate, 24 hours'}).querySelectorAll('circle')).toHaveLength(2);
+        expect(lastCall('POST', '/patients/P-1/vitals').body).toEqual([{name: 'HR', value: 88}, {name: 'RR', value: 18}]);
         expect(screen.getByLabelText('Heart rate')).toHaveValue(null);
     });
 
@@ -199,14 +210,14 @@ describe('discharge center', () => {
         openAt('/discharge');
         userEvent.click(await screen.findByRole('button', {name: 'Mark done: Blood test, Omer Katz'}));
         await waitFor(() => expect(screen.queryByText(/Blood test/)).not.toBeInTheDocument());
-        expect(screen.getByText(/SpO2 is 86%/)).toBeInTheDocument();
+        expect(screen.getByText(/Oxygen \(SpO2\) is 86%/)).toBeInTheDocument();
     });
 });
 
 test('a notification opens its patient, and opening the list marks it as read', async () => {
     openAt('/');
     userEvent.click(await screen.findByRole('button', {name: 'Notifications, 1 new'}));
-    userEvent.click(await screen.findByText('Needs attention: SpO2 86%'));
+    userEvent.click(await screen.findByText('Needs attention: Oxygen (SpO2) 86%'));
     expect(await screen.findByText(/assistant about Omer Katz/)).toBeInTheDocument();
     expect(screen.getByRole('button', {name: 'Notifications'})).toBeInTheDocument();
 });

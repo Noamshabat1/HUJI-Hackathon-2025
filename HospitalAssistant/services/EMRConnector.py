@@ -93,4 +93,6 @@ def _move_to_now(hospital: Dict[str, Any]) -> Dict[str, Any]:
             appointment["time"] = same_hour(appointment["time"])
         for reading in patient["vitals"]:
             reading["timestamp"] = moved(reading["timestamp"])
+        if "monitor" in patient:
+            patient["monitor"]["start"] = moved(patient["monitor"]["start"])
     return hospital

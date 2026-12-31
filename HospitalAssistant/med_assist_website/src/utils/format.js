@@ -9,7 +9,3 @@ export const formatTime = (iso) => {
 export const formatPercent = (share) => `${Math.round(share * 100)}%`;
 
 export const formatDays = (days) => days < 1 ? 'less than a day' : `${days} ${days === 1 ? 'day' : 'days'}`;
-
-/** The way staff write it: 128/82 mmHg, 76 bpm, 97%. Only blood pressure has two numbers. */
-export const formatReading = ({value, diastolic, unit}) =>
-    `${value}${diastolic == null ? '' : `/${diastolic}`}${unit === '%' ? '' : ' '}${unit}`;

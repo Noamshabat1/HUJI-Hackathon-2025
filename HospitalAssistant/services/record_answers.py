@@ -7,6 +7,7 @@ them gets the whole summary.
 from typing import Callable, Dict, List, Optional, Tuple
 
 from entities.Patient import Patient
+from entities.VitalSign import VITAL_NAMES
 
 TEXT: Dict[str, Dict[str, str]] = {
     "english": {
@@ -17,6 +18,7 @@ TEXT: Dict[str, Dict[str, str]] = {
         "conditions": "Conditions", "medications": "Medications", "allergies": "Allergies",
         "blockers": "Still needed before going home", "staff": "Staff",
         "contacts": "Contacts", "source": "From the record", "none": "none", "missing": "not recorded",
+        **VITAL_NAMES,
     },
     "hebrew": {
         "patient": "מטופל/ת", "age": "גיל {age}", "reason": "סיבת האשפוז",
@@ -26,6 +28,7 @@ TEXT: Dict[str, Dict[str, str]] = {
         "conditions": "מצבים רפואיים", "medications": "תרופות", "allergies": "אלרגיות",
         "blockers": "מה חסר לפני שחרור", "staff": "צוות מטפל",
         "contacts": "אנשי קשר", "source": "מתוך התיק", "none": "אין", "missing": "לא תועד",
+        "BP": "לחץ דם", "HR": "דופק", "RR": "קצב נשימה", "SpO2": "חמצן בדם (SpO2)", "Temp": "חום",
     },
 }
 
@@ -49,7 +52,7 @@ def _vitals(p: Patient, t: Dict[str, str]) -> str:
     for v in p.get_current_vitals():
         notes = [] if v.is_within_normal_range() else [t["abnormal"]]
         notes += [t["worse"]] if v.type in worse else []
-        rows.append(f"- {v.type}: {v.display()}" + (f" ({', '.join(notes)})" if notes else ""))
+        rows.append(f"- {t.get(v.type, v.type)}: {v.display()}" + (f" ({', '.join(notes)})" if notes else ""))
     return f"**{t['vitals']}:**\n\n" + ("\n".join(rows) or t["missing"])
 
 
@@ -57,7 +60,7 @@ Section = Callable[[Patient, Dict[str, str]], str]
 
 # (words that ask for the section, how to write it)
 SECTIONS: List[Tuple[Tuple[str, ...], Section]] = [
-    (("vital", "blood pressure", "heart", "pulse", "oxygen", "spo2", "saturation", "מדדים", "דופק", "לחץ דם", "חמצן", "סטורציה"),
+    (("vital", "blood pressure", "heart", "pulse", "oxygen", "spo2", "saturation", "breath", "respirat", "מדדים", "דופק", "לחץ דם", "חמצן", "סטורציה", "נשימ"),
      _vitals),
     (("condition", "diagnos", "history", "מחלות", "אבחנ", "רקע"),
      lambda p, t: _line(t["conditions"], p.conditions, t)),

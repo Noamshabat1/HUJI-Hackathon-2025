@@ -13,12 +13,13 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 
+from entities.MonitorRecording import MonitorRecording
 from entities.VitalSign import VitalSign
 from entities.SocialProfile import SocialProfile
 
 # How far an abnormal reading has to move the wrong way, and in how long, to
 # count as getting worse. The BTS asks for a check when oxygen falls by 3 or more
-_WORSENING_STEP = {"BP": 30, "HR": 20, "SpO2": 3, "Temp": 1}
+_WORSENING_STEP = {"BP": 30, "HR": 20, "RR": 6, "SpO2": 3, "Temp": 1}
 _WORSENING_TIME = timedelta(hours=12)
 
 
@@ -54,6 +55,7 @@ class Patient:
         self.social_profile = social_profile or SocialProfile.default()
         self.assigned_staff: List[str] = assigned_staff or []
         self.vitals: List[VitalSign] = []
+        self.monitor: Optional[MonitorRecording] = None  # only for patients who were on a monitor
         # None means "not recorded", which is not the same as an empty list
         self.conditions = conditions
         self.medications = medications
@@ -104,7 +106,7 @@ class Patient:
         """Every reason the patient can't go home yet, and who can solve it."""
         blockers = [{"kind": "item", **item} for item in self.pending_items]
         blockers += [
-            {"kind": "vital", "what": f"{v.type} is {v.display()}", "role": "Doctor"}
+            {"kind": "vital", "what": f"{v.full_name()} is {v.display()}", "role": "Doctor"}
             for v in self.abnormal_vitals()
         ]
         if not self.vitals:
@@ -161,7 +163,7 @@ class Patient:
 
     def to_record(self) -> dict:
         """What is stored: only what was entered, never what the code works out."""
-        return {
+        record = {
             "patient_id": self.patient_id,
             "name": self.name,
             "age": self.age,
@@ -179,6 +181,9 @@ class Patient:
             "social_profile": self.social_profile.to_dict(),
             "vitals": [v.to_dict() for v in self.vitals],
         }
+        if self.monitor:
+            record["monitor"] = self.monitor.to_record()
+        return record
 
     def to_dict(self) -> dict:
         """The stored record plus everything worked out from it."""
@@ -221,5 +226,7 @@ class Patient:
             )
             for v in data.get("vitals", [])
         ]
+        if data.get("monitor"):
+            patient.monitor = MonitorRecording.from_record(data["monitor"])
         patient.assigned_staff = data.get("assigned_staff", [])
         return patient

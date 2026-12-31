@@ -14,6 +14,8 @@ def test_answers_come_from_the_record(client):
     assert ask("Any allergies?") == "**Allergies:** Penicillin"
     assert "168/96 mmHg" in ask("What are the vitals?")
     assert "Penicillin" not in ask("What are the vitals?")
+    assert "Breathing rate: 24 per min (outside the normal range" in ask("How is the breathing?")
+    assert "קצב נשימה: 24 per min" in ask("מה קצב הנשימה?", "hebrew")
     summary = ask("Give me a summary")
     assert "Liam Aharon" in summary and "Penicillin" in summary and "168/96 mmHg" in summary
     assert ask("יש אלרגיות?", "hebrew") == "**אלרגיות:** Penicillin"
@@ -67,7 +69,7 @@ def test_the_real_facts_stand_under_the_ai_answer(client, fake_ai, monkeypatch, 
     fake_ai.answer = {"message": {"role": "assistant", "content": "The pulse is 60."}}
     reply = client.post("/chat", json={"patientId": "P-100", "message": "מה הדופק?", "language": "hebrew"}).json()["reply"]
     assert reply.startswith("The pulse is 60.\n\n---\n\n*מתוך התיק*")
-    assert "HR: 104 bpm" in reply
+    assert "דופק: 104 bpm" in reply
 
 
 def test_facts_shown_to_staff_are_not_sent_back_to_the_ai(client, fake_ai, monkeypatch, ollama):

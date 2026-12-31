@@ -15,7 +15,7 @@ Built in 24 hours at HUJI Hackathon 2025, with a Python FastAPI backend, a React
 | Feature | What it does |
 | ------- | ------------ |
 | 🚑 **Patient status** | Lists every patient with the urgent ones first, and updates every 15 seconds |
-| 📈 **Vitals** | Charts blood pressure, heart rate and oxygen from the readings in the record, and points out what is outside the normal range or getting worse. Staff can add new readings |
+| 📈 **Vitals** | Shows the last 24 hours of heart rate, oxygen, blood pressure and breathing the way a bedside monitor does, and says what is high, low or getting worse. Staff can add new readings |
 | 💬 **AI assistant** | Answers questions about one patient from that patient's record, in English or Hebrew. Works with Google Gemini, with a free model on your own computer, or with no AI at all |
 | 🏠 **Discharge center** | Shows who is ready to go home, and for everyone else what is missing and who can help |
 | 🔔 **Notifications** | Tells staff when a patient becomes urgent, becomes ready, or goes home |
@@ -71,7 +71,7 @@ The patient's name, address, contacts and staff names are left out of what the A
 
 The rules are simple and readable, and they live in [`Patient.py`](HospitalAssistant/entities/Patient.py) and [`VitalSign.py`](HospitalAssistant/entities/VitalSign.py). There is no trained model, because that would need real patient data.
 
-- **Urgent:** one reading is critical, one is clearly getting worse, or the three latest readings are all outside the normal range.
+- **Urgent:** one reading is critical, one is clearly getting worse, or at least three of the four latest readings are outside the normal range.
 - **Ready to go home:** the latest readings are normal, nothing is pending, and there is support at home.
 - **Risk score:** 0.15 for patients over 75, 0.10 for each abnormal reading, and 0.10 when there is no support at home.
 
@@ -79,9 +79,18 @@ The rules are simple and readable, and they live in [`Patient.py`](HospitalAssis
 | ------- | ----------- | -------- |
 | Blood pressure | 101/60 to 139/89 mmHg | upper number 90 or less, or 220 or more |
 | Heart rate | 51 to 100 bpm | 40 or less, or 131 or more |
-| SpO₂ | 94% or more | 91% or less |
+| Breathing rate | 12 to 20 per min | 8 or less, or 25 or more |
+| Oxygen (SpO₂) | 94% or more | 91% or less |
 
 The limits follow the [NEWS2 early warning score](https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/) used in UK hospitals, the [British Thoracic Society oxygen guideline](https://www.brit-thoracic.org.uk/clinical-resources/guidelines/emergency-oxygen) and the [American Heart Association](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse). A few patients with lung disease get a lower oxygen target from their doctor, and the demo doesn't cover that.
+
+### Where the vitals come from
+
+All the readings are made up, like the patients. To make them behave like real ones, their small jumps, short spikes and gaps were matched to a real recording without a name, from the [MIMIC-III Waveform Database](https://physionet.org/content/mimic3wdb/1.0/) on PhysioNet. None of its data is in this project.
+
+- **On a monitor:** the 14 patients who need it have a reading every minute and a blood pressure whenever the cuff measured. The line stops where a sensor came off.
+- **Not on a monitor:** stable patients are checked by staff every few hours, so they have dots.
+- **Alerts and answers** go by the readings staff recorded, and not by every movement on the monitor.
 
 ---
 
@@ -92,7 +101,7 @@ The limits follow the [NEWS2 early warning score](https://www.rcp.ac.uk/resource
 | **Backend** | Python, FastAPI, Pydantic, Uvicorn |
 | **Data** | A JSON file with 30 sample patients in three wards |
 | **AI** | Google Gemini, or any Ollama model |
-| **Frontend** | React, Chart.js |
+| **Frontend** | React |
 | **Tests** | pytest, Jest and React Testing Library, run by GitHub Actions on Linux and Windows |
 
 ```plaintext
@@ -101,7 +110,7 @@ HUJI-Hackathon-2025
 ├── HospitalAssistant/
 │   ├── api/app.py                 # The API
 │   ├── core/                      # Changes to the hospital, and the API's data shapes
-│   ├── entities/                  # Hospital, Ward, Patient, VitalSign, SocialProfile
+│   ├── entities/                  # Hospital, Ward, Patient, VitalSign, MonitorRecording, SocialProfile
 │   ├── services/
 │   │   ├── EMRConnector.py        # Where records come from and are saved
 │   │   ├── NotificationService.py # Who hears about what

@@ -1,0 +1,127 @@
+.monitor {
+    max-width: 520px;
+    margin: 0 auto 10px;
+    border-radius: 4px;
+    background-color: #07090a;
+    color: #a9b4ba;
+    font-size: 11px;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+}
+
+.monitor-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 10px;
+    font-size: 12px;
+}
+
+.monitor-channel,
+.monitor-times {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 142px;
+    border-top: 1px solid #2b3136;
+}
+
+.monitor-channel svg,
+.monitor-times svg {
+    display: block;
+    width: 100%;
+    align-self: center;
+    overflow: visible;
+}
+
+.monitor-channel svg {
+    cursor: crosshair;
+    touch-action: pan-y;
+}
+
+.monitor text {
+    fill: #a9b4ba;
+    font-size: 10.5px;
+}
+
+.monitor-grid {
+    stroke: #1d2327;
+}
+
+.monitor-limit {
+    stroke: currentColor;
+    stroke-opacity: 0.55;
+    stroke-dasharray: 3 3;
+}
+
+.monitor-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.monitor circle {
+    fill: currentColor;
+}
+
+.monitor-cursor {
+    stroke: #e6ecef;
+}
+
+.monitor text.monitor-cursor-value {
+    fill: #fff;
+    stroke: #07090a;
+    stroke-width: 4px;
+    paint-order: stroke;
+    font-weight: 600;
+}
+
+.monitor-now {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 6px 10px 6px 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.monitor-title {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.monitor-number,
+.monitor-none {
+    height: 42px;
+    font-weight: 600;
+    line-height: 42px;
+}
+
+.monitor-number {
+    font-size: 40px;
+}
+
+.monitor-number.is-pair {
+    font-size: 25px;
+}
+
+.monitor-alert {
+    margin-bottom: 3px;
+    padding: 0 5px;
+    border-radius: 2px;
+    background-color: #fff;
+    color: #000;
+    line-height: 16px;
+}
+
+.monitor-range {
+    font-size: 10.5px;
+    color: #a9b4ba;
+}
+
+/* The chart shrinks on a phone, so its numbers get bigger */
+@media (max-width: 420px) {
+    .monitor text {
+        font-size: 13px;
+    }
+}

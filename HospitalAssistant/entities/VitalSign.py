@@ -8,6 +8,7 @@ is_within_normal_range()  -> bool
 is_critical()             -> bool
 moved_away_since(earlier) -> float
 trend(history)            -> float  # slope per minute
+full_name()               -> str
 display()                 -> str
 to_dict()                 -> dict
 """
@@ -20,6 +21,14 @@ from typing import List, Optional, Tuple
 # ------------------------------------------------------------
 # Helpers
 # ------------------------------------------------------------
+VITAL_NAMES: dict[str, str] = {
+    "BP": "Blood pressure",
+    "HR": "Heart rate",
+    "RR": "Breathing rate",
+    "SpO2": "Oxygen (SpO2)",
+    "Temp": "Temperature",
+}
+
 # What counts as normal for an adult in hospital, both ends included.
 #   NEWS2: the early warning score of the Royal College of Physicians
 #   BTS: the British Thoracic Society oxygen guideline
@@ -27,6 +36,7 @@ from typing import List, Optional, Tuple
 _NORMAL_RANGES: dict[str, Tuple[float, float]] = {
     "BP": (101, 139),  # systolic, the upper number. NEWS2 scores 100 as low, 140 is high blood pressure
     "HR": (51, 100),  # NEWS2 scores 50 as slow, AHA calls more than 100 fast
+    "RR": (12, 20),  # NEWS2 scores less than 12 as slow and more than 20 as fast
     "Temp": (36, 38),  # NEWS2 scores more than 38 as fever
     "SpO2": (94, 100),  # the BTS target for most patients starts at 94
 }
@@ -36,9 +46,18 @@ _NORMAL_DIASTOLIC = (60, 89)  # the lower number. Below 90/60 is low, 140/90 is 
 _CRITICAL_LIMITS: dict[str, Tuple[float, float]] = {
     "BP": (90, 220),
     "HR": (40, 131),
+    "RR": (8, 25),
     "Temp": (35, float("inf")),
     "SpO2": (91, float("inf")),
 }
+
+
+def normal_ranges() -> dict[str, dict[str, float]]:
+    """The same ranges for the screens, so they can't disagree with the alerts."""
+    ranges = {kind: {"low": low, "high": high} for kind, (low, high) in _NORMAL_RANGES.items()}
+    lower_low, lower_high = _NORMAL_DIASTOLIC
+    ranges["BP"].update(lower_low=lower_low, lower_high=lower_high)
+    return ranges
 
 
 def _distance_outside(value: float, bounds: Tuple[float, float]) -> float:
@@ -57,7 +76,7 @@ def _parse_iso(ts: str) -> datetime:
 @dataclass
 class VitalSign:
     timestamp: str  # ISO-8601 (stored as string for easy JSON)
-    type: str  # 'BP', 'HR', 'SpO2', ...
+    type: str  # 'BP', 'HR', 'RR', 'SpO2', ...
     value: float
     unit: str
     diastolic: Optional[float] = None  # only for BP
@@ -99,6 +118,9 @@ class VitalSign:
         if self.value < low:
             return earlier.value - self.value
         return 0
+
+    def full_name(self) -> str:
+        return VITAL_NAMES.get(self.type, self.type)
 
     def display(self) -> str:
         """The reading the way staff write it, like '130/85 mmHg'."""

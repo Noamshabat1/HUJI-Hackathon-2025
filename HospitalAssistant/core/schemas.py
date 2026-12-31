@@ -1,11 +1,13 @@
 from datetime import datetime, timezone
-from typing import List, Literal, Optional
+from typing import Dict, List, Literal, Optional
 
 from pydantic import BaseModel, Field, model_validator
 
+from entities.VitalSign import VITAL_NAMES
+
 # The highest value the app accepts for each reading, to catch typing mistakes
-VITAL_LIMITS = {"BP": 300, "HR": 300, "SpO2": 100, "Temp": 45}
-VITAL_UNITS = {"BP": "mmHg", "HR": "bpm", "SpO2": "%", "Temp": "°C"}
+VITAL_LIMITS = {"BP": 300, "HR": 300, "RR": 100, "SpO2": 100, "Temp": 45}
+VITAL_UNITS = {"BP": "mmHg", "HR": "bpm", "RR": "per min", "SpO2": "%", "Temp": "°C"}
 
 
 class VitalSignSchema(BaseModel):
@@ -17,7 +19,7 @@ class VitalSignSchema(BaseModel):
 
 
 class VitalSignCreate(BaseModel):
-    name: Literal["BP", "HR", "SpO2", "Temp"]
+    name: Literal["BP", "HR", "RR", "SpO2", "Temp"]
     value: float = Field(gt=0)
     diastolic: Optional[float] = Field(default=None, gt=0)  # the lower blood-pressure number
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -25,7 +27,7 @@ class VitalSignCreate(BaseModel):
     @model_validator(mode="after")
     def value_is_possible(self):
         if self.value > VITAL_LIMITS[self.name]:
-            raise ValueError(f"{self.name} can't be higher than {VITAL_LIMITS[self.name]}")
+            raise ValueError(f"{VITAL_NAMES[self.name]} can't be higher than {VITAL_LIMITS[self.name]}")
         if self.name == "BP" and self.diastolic is None:
             raise ValueError("Blood pressure needs both numbers")
         if self.name != "BP" and self.diastolic is not None:
@@ -33,6 +35,28 @@ class VitalSignCreate(BaseModel):
         if self.diastolic is not None and self.diastolic >= self.value:
             raise ValueError("The first blood-pressure number has to be the higher one")
         return self
+
+
+class CuffReading(BaseModel):
+    minute: int  # minutes since the start of the recording
+    value: int
+    diastolic: int
+
+
+class MonitorSchema(BaseModel):
+    start: datetime
+    # One number a minute, None where the sensor gave nothing
+    HR: List[Optional[int]]
+    RR: List[Optional[int]]
+    SpO2: List[Optional[int]]
+    BP: List[CuffReading]
+
+
+class NormalRange(BaseModel):
+    low: float
+    high: float
+    lower_low: Optional[float] = None  # the lower blood-pressure number
+    lower_high: Optional[float] = None
 
 
 class SocialProfileSchema(BaseModel):
@@ -162,5 +186,6 @@ class HospitalSnapshot(BaseModel):
     utilisation: float
     average_patient_risk: float
     average_days_in_hospital: float
+    normal_ranges: Dict[str, NormalRange]
     bottlenecks: List[WardSnapshot]
     wards: List[WardSnapshot]
