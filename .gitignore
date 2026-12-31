@@ -6,4 +6,4 @@ __pycache__/
 .env
 
 # What the app saves while it runs
-HospitalAssistant/data/hospital_state.json
+HospitalAssistant/data/hospital_state*.json

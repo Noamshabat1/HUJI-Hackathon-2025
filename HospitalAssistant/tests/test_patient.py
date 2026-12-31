@@ -1,4 +1,7 @@
+import pytest
+
 from entities.SocialProfile import SocialProfile
+from entities.VitalSign import VitalSign
 
 NORMAL = {"BP": (110, 70), "HR": 72, "SpO2": 98}
 BAD = {"BP": (150, 95), "HR": 120, "SpO2": 85}
@@ -44,16 +47,53 @@ def test_the_lower_blood_pressure_number_counts(make_patient):
     assert [v.display() for v in patient.abnormal_vitals()] == ["115/95 mmHg"]
 
 
-def test_low_pressure_and_fever_are_abnormal(make_patient):
-    assert make_patient([{**NORMAL, "BP": (83, 62)}]).update_status() == "pending"
-    from entities.VitalSign import VitalSign
-    assert not VitalSign("2026-01-01T00:00:00Z", "Temp", 38.9, "°C").is_within_normal_range()
+def vital(kind, value, diastolic=None):
+    return VitalSign("2026-01-01T00:00:00Z", kind, value, "", diastolic)
+
+
+@pytest.mark.parametrize("kind,value,diastolic", [
+    ("BP", 128, 82), ("BP", 101, 60), ("BP", 139, 89), ("HR", 51, None), ("HR", 100, None),
+    ("SpO2", 94, None), ("SpO2", 100, None), ("Temp", 36, None), ("Temp", 38, None),
+])
+def test_normal_readings_are_not_flagged(kind, value, diastolic):
+    assert vital(kind, value, diastolic).is_within_normal_range()
+
+
+@pytest.mark.parametrize("kind,value,diastolic", [
+    ("BP", 140, 80), ("BP", 100, 70), ("BP", 130, 90), ("BP", 110, 59), ("HR", 50, None), ("HR", 101, None),
+    ("SpO2", 93, None), ("Temp", 35.9, None), ("Temp", 38.1, None),
+])
+def test_readings_outside_the_range_are_flagged_but_not_critical(kind, value, diastolic):
+    reading = vital(kind, value, diastolic)
+    assert not reading.is_within_normal_range() and not reading.is_critical()
+
+
+@pytest.mark.parametrize("kind,value,diastolic", [
+    ("BP", 90, 60), ("BP", 220, 100), ("HR", 40, None), ("HR", 131, None), ("SpO2", 91, None), ("Temp", 35, None),
+])
+def test_one_critical_reading_makes_the_patient_urgent(make_patient, kind, value, diastolic):
+    assert vital(kind, value, diastolic).is_critical()
+    patient = make_patient()
+    patient.vitals = [vital(kind, value, diastolic)]
+    assert patient.update_status() == "urgent"
 
 
 def test_getting_worse_is_urgent_even_with_one_abnormal_vital(make_patient):
     patient = make_patient([{**NORMAL, "SpO2": s} for s in (97, 96, 94, 88)])
     assert patient.worsening_vitals() == ["SpO2"]
     assert patient.update_status() == "urgent"
+
+
+def test_getting_worse_goes_by_hours_and_not_by_the_number_of_readings(make_patient):
+    # One reading an hour: a slow fall that no two neighbors show
+    assert make_patient([{**NORMAL, "BP": (s, 70)} for s in (124, 118, 112, 107, 101, 94)]).worsening_vitals() == ["BP"]
+    # The same fall over more than 12 hours
+    slow = make_patient([{**NORMAL, "SpO2": 97}] + [{**NORMAL, "SpO2": 93}] * 14)
+    assert slow.worsening_vitals() == []
+
+
+def test_a_change_inside_the_normal_range_is_not_getting_worse(make_patient):
+    assert make_patient([{**NORMAL, "HR": 60}, {**NORMAL, "HR": 95}]).worsening_vitals() == []
 
 
 def test_getting_better_is_not_getting_worse(make_patient):

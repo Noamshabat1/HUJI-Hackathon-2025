@@ -71,9 +71,17 @@ The patient's name, address, contacts and staff names are left out of what the A
 
 The rules are simple and readable, and they live in [`Patient.py`](HospitalAssistant/entities/Patient.py) and [`VitalSign.py`](HospitalAssistant/entities/VitalSign.py). There is no trained model, because that would need real patient data.
 
-- **Urgent:** three latest readings are outside the normal range, or one of them is clearly getting worse.
+- **Urgent:** one reading is critical, one is clearly getting worse, or the three latest readings are all outside the normal range.
 - **Ready to go home:** the latest readings are normal, nothing is pending, and there is support at home.
 - **Risk score:** 0.15 for patients over 75, 0.10 for each abnormal reading, and 0.10 when there is no support at home.
+
+| Reading | Normal here | Critical |
+| ------- | ----------- | -------- |
+| Blood pressure | 101/60 to 139/89 mmHg | upper number 90 or less, or 220 or more |
+| Heart rate | 51 to 100 bpm | 40 or less, or 131 or more |
+| SpO₂ | 94% or more | 91% or less |
+
+The limits follow the [NEWS2 early warning score](https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/) used in UK hospitals, the [British Thoracic Society oxygen guideline](https://www.brit-thoracic.org.uk/clinical-resources/guidelines/emergency-oxygen) and the [American Heart Association](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse). A few patients with lung disease get a lower oxygen target from their doctor, and the demo doesn't cover that.
 
 ---
 

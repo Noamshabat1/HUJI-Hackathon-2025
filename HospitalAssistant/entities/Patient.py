@@ -10,14 +10,16 @@ compute_risk_score()      -> float (0-1)
 """
 
 from __future__ import annotations
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 
 from entities.VitalSign import VitalSign
 from entities.SocialProfile import SocialProfile
 
-# How much further from normal a reading has to move to count as getting worse
-_WORSENING_STEP = {"BP": 20, "HR": 10, "SpO2": 3, "Temp": 0.5}
+# How far an abnormal reading has to move the wrong way, and in how long, to
+# count as getting worse. The BTS asks for a check when oxygen falls by 3 or more
+_WORSENING_STEP = {"BP": 30, "HR": 20, "SpO2": 3, "Temp": 1}
+_WORSENING_TIME = timedelta(hours=12)
 
 
 class Patient:
@@ -77,16 +79,16 @@ class Patient:
 
     def worsening_vitals(self) -> List[str]:
         """
-        Types whose latest reading is abnormal and clearly further from normal
-        than it was two readings earlier.
+        Types whose latest reading is abnormal and clearly worse than at the
+        start of the last 12 hours. Sick patients are measured more often, so
+        this goes by time and not by the number of readings.
         """
         worse = []
         for latest in self.abnormal_vitals():
-            series = sorted((v for v in self.vitals if v.type == latest.type), key=lambda v: v.taken_at())
-            if len(series) < 3:
-                continue
-            change = latest.distance_from_normal() - series[-3].distance_from_normal()
-            if change >= _WORSENING_STEP.get(latest.type, float("inf")):
+            since = latest.taken_at() - _WORSENING_TIME
+            recent = [v for v in self.vitals if v.type == latest.type and v.taken_at() >= since]
+            earliest = min(recent, key=lambda v: v.taken_at())
+            if latest.moved_away_since(earliest) >= _WORSENING_STEP.get(latest.type, float("inf")):
                 worse.append(latest.type)
         return worse
 
@@ -123,7 +125,8 @@ class Patient:
     # Derived helpers
     # ------------------------------------------------------------------------
     def update_status(self) -> str:
-        if len(self.abnormal_vitals()) >= 3 or self.worsening_vitals():
+        abnormal = self.abnormal_vitals()
+        if len(abnormal) >= 3 or any(v.is_critical() for v in abnormal) or self.worsening_vitals():
             return "urgent"
         if not self.discharge_blockers():
             return "ready_for_discharge"

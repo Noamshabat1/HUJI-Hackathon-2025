@@ -57,7 +57,7 @@ def test_hospital_numbers_come_from_the_patients(client):
 
 def test_the_sample_file_holds_only_what_was_entered():
     data = json.loads(SAMPLE_FILE.read_text(encoding="utf-8"))
-    assert set(data) == {"about", "hospital_id", "name", "wards"}
+    assert set(data) == {"about", "version", "hospital_id", "name", "wards"}
     for ward in data["wards"]:
         assert set(ward) == {"ward_id", "name", "capacity", "patients"}
         for patient in ward["patients"]:
@@ -141,6 +141,18 @@ def test_the_sample_file_never_changes(client, database):
     before = SAMPLE_FILE.read_bytes()
     client.delete(f"/patients/{find(database, 'ready_for_discharge').patient_id}")
     assert SAMPLE_FILE.read_bytes() == before
+
+
+def test_newer_sample_patients_replace_the_saved_ones_and_keep_a_copy(client, database, state_file):
+    client.delete(f"/patients/{find(database, 'ready_for_discharge').patient_id}")
+    assert DemoEMRConnector(state_file).load()["wards"] == database.hospital.to_record()["wards"]
+
+    saved = json.loads(state_file.read_text(encoding="utf-8"))
+    del saved["sample_version"]  # saved before the sample patients had a version
+    state_file.write_text(json.dumps(saved), encoding="utf-8")
+    assert HospitalDatabase(DemoEMRConnector(state_file)).hospital.total_occupancy() == 30
+    old = json.loads(state_file.with_suffix(".old.json").read_text(encoding="utf-8"))
+    assert sum(len(w["patients"]) for w in old["wards"]) == 29
 
 
 # ---------- Notifications ----------

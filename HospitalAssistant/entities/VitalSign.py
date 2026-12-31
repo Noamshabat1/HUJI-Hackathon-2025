@@ -5,6 +5,8 @@ Represents a single vital-sign measurement for a patient.
 Key methods
 -----------
 is_within_normal_range()  -> bool
+is_critical()             -> bool
+moved_away_since(earlier) -> float
 trend(history)            -> float  # slope per minute
 display()                 -> str
 to_dict()                 -> dict
@@ -18,19 +20,30 @@ from typing import List, Optional, Tuple
 # ------------------------------------------------------------
 # Helpers
 # ------------------------------------------------------------
+# What counts as normal for an adult in hospital, both ends included.
+#   NEWS2: the early warning score of the Royal College of Physicians
+#   BTS: the British Thoracic Society oxygen guideline
+#   AHA: the American Heart Association
 _NORMAL_RANGES: dict[str, Tuple[float, float]] = {
-    "BP": (90, 120),  # systolic, the upper number
-    "HR": (60, 100),
-    "Temp": (36, 38),
-    "SpO2": (95, 100),
+    "BP": (101, 139),  # systolic, the upper number. NEWS2 scores 100 as low, 140 is high blood pressure
+    "HR": (51, 100),  # NEWS2 scores 50 as slow, AHA calls more than 100 fast
+    "Temp": (36, 38),  # NEWS2 scores more than 38 as fever
+    "SpO2": (94, 100),  # the BTS target for most patients starts at 94
 }
-_NORMAL_DIASTOLIC = (60, 80)  # the lower blood-pressure number
+_NORMAL_DIASTOLIC = (60, 89)  # the lower number. Below 90/60 is low, 140/90 is high
+
+# One reading like this needs a doctor now: the values that score 3 in NEWS2
+_CRITICAL_LIMITS: dict[str, Tuple[float, float]] = {
+    "BP": (90, 220),
+    "HR": (40, 131),
+    "Temp": (35, float("inf")),
+    "SpO2": (91, float("inf")),
+}
 
 
 def _distance_outside(value: float, bounds: Tuple[float, float]) -> float:
     low, high = bounds
     return max(low - value, value - high, 0)
-
 
 
 def _parse_iso(ts: str) -> datetime:
@@ -70,6 +83,22 @@ class VitalSign:
         if self.diastolic is not None:
             distance = max(distance, _distance_outside(self.diastolic, _NORMAL_DIASTOLIC))
         return distance
+
+    def is_critical(self) -> bool:
+        """True when this reading alone needs urgent attention."""
+        if self.type not in _CRITICAL_LIMITS:
+            return False
+        low, high = _CRITICAL_LIMITS[self.type]
+        return self.value <= low or self.value >= high
+
+    def moved_away_since(self, earlier: "VitalSign") -> float:
+        """How far an abnormal reading moved the wrong way: up if it is high, down if it is low."""
+        low, high = _NORMAL_RANGES.get(self.type, (self.value, self.value))
+        if self.value > high:
+            return self.value - earlier.value
+        if self.value < low:
+            return earlier.value - self.value
+        return 0
 
     def display(self) -> str:
         """The reading the way staff write it, like '130/85 mmHg'."""

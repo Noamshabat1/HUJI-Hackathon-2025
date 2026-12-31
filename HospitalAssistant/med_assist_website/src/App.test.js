@@ -101,6 +101,7 @@ describe('patients', () => {
         userEvent.click(await screen.findByText('Omer Katz'));
         userEvent.click(screen.getByRole('button', {name: 'Vitals'}));
         expect(screen.getByText('150/95 mmHg')).toBeInTheDocument();
+        expect(screen.getByText('86%')).toBeInTheDocument();
         expect(screen.getByLabelText('SpO₂ over time')).toHaveTextContent('86');
         expect(screen.getByText('Outside the normal range, getting worse')).toBeInTheDocument();
         userEvent.click(screen.getByText('Dana Levi'));
